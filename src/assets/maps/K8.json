@@ -1,0 +1,8229 @@
+{
+  "deviceModel": "K8",
+  "addOffset": "0x00000000",
+  "model": {
+    "addr": "0x00000000",
+    "length": 0,
+    "offset": 0
+  },
+  "root": [
+    "startup_settings",
+    "keyboard_settings",
+    "noaa",
+    "gen_freq",
+    "open_image",
+    "general_settings",
+    "channel_settings",
+    "channel_list",
+    "scanning_list",
+    "vfo",
+    "radio_settings",
+    "vfo_frequency_band_design",
+    "basic_settings",
+    "simulated_settings",
+    "simulated_frequency_settings",
+    "filter_setting",
+    "pre_message_settings",
+    "tone",
+    "toenLinkman",
+    "dtmf",
+    "dtmfLinkman",
+    "bandGroups",
+    "FM_settings",
+    "LW_settings",
+    "MW_settings",
+    "SW_settings",
+    "hide_parameters"
+  ],
+  "tabs": [
+    {
+      "name": "信道",
+      "localKey": "tab.channel",
+      "type": "table",
+      "tableKey": "channel_list"
+    },
+    {
+      "name": "频率模式",
+      "localKey": "tab.frequency_mode",
+      "type": "table",
+      "tableKey": "vfo"
+    },
+    {
+      "name": "功能设置",
+      "localKey": "tab.function_settings",
+      "type": "group",
+      "groups": [
+        {
+          "name": "总体设置",
+          "localKey": "group.overall_settings",
+          "list": [
+            "startup_settings",
+            "keyboard_settings",
+            "noaa",
+            "gen_freq",
+            "general_settings",
+            "channel_settings",
+            "radio_settings",
+            "vfo_frequency_band_design",
+            "open_image"
+          ]
+        },
+        {
+          "name": "扫描列表",
+          "list": [
+            "scanning_list"
+          ],
+          "localKey": "group.list"
+        },
+        {
+          "name": "收音机",
+          "list": [
+            "FM_settings",
+            "LW_settings",
+            "MW_settings",
+            "SW_settings"
+          ],
+          "localKey": "group.radio"
+        },
+        {
+          "name": "APRS",
+          "list": [
+            "basic_settings",
+            "simulated_settings",
+            "simulated_frequency_settings",
+            "filter_setting",
+            "pre_message_settings"
+          ]
+        },
+        {
+          "name": "其它",
+          "list": [
+            "dtmf",
+            "dtmfLinkman",
+            "tone",
+            "toenLinkman",
+            "bandGroups",
+            "hide_parameters"
+          ],
+          "localKey": "group.other"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "总体设置",
+      "localKey": "group.overall_settings",
+      "list": [
+        "startup_settings",
+        "keyboard_settings",
+        "noaa",
+        "gen_freq",
+        "general_settings",
+        "channel_settings",
+        "radio_settings",
+        "vfo_frequency_band_design",
+        "open_image"
+      ]
+    },
+    {
+      "name": "扫描列表",
+      "list": [
+        "scanning_list"
+      ],
+      "localKey": "group.list"
+    },
+    {
+      "name": "收音机",
+      "list": [
+        "FM_settings",
+        "LW_settings",
+        "MW_settings",
+        "SW_settings"
+      ],
+      "localKey": "group.radio"
+    },
+    {
+      "name": "APRS",
+      "list": [
+        "basic_settings",
+        "simulated_settings",
+        "simulated_frequency_settings",
+        "filter_setting"
+      ]
+    },
+    {
+      "name": "其它",
+      "list": [
+        "dtmf",
+        "dtmfLinkman",
+        "tone",
+        "toenLinkman",
+        "bandGroups",
+        "hide_parameters"
+      ],
+      "localKey": "group.other"
+    }
+  ],
+  "enums": {
+    "power_on_interface_select": [
+      {
+        "name": "全屏显示",
+        "localKey": "enums.power_on_interface_select.full_screen"
+      },
+      {
+        "name": "欢迎LOGO",
+        "localKey": "enums.power_on_interface_select.welcome_logo"
+      },
+      {
+        "name": "电池电压",
+        "localKey": "enums.power_on_interface_select.battery_voltage"
+      },
+      {
+        "name": "欢迎图片",
+        "localKey": "enums.power_on_interface_select.welcome_image"
+      },
+      {
+        "name": "无",
+        "localKey": "enums.power_on_interface_select.none"
+      }
+    ],
+    "keyboard_option": [
+      {
+        "name": "无",
+        "localKey": "enums.keyboard_option.none"
+      },
+      {
+        "name": "高低功率选择",
+        "localKey": "enums.keyboard_option.power_select"
+      },
+      {
+        "name": "监听",
+        "localKey": "enums.keyboard_option.listen"
+      },
+      {
+        "name": "信道扫描开关",
+        "localKey": "enums.keyboard_option.channel_scan_switch"
+      },
+      {
+        "name": "VOX声控开关",
+        "localKey": "enums.keyboard_option.vox_switch"
+      },
+      {
+        "name": "紧急告警开关",
+        "localKey": "enums.keyboard_option.emergency_alarm_switch"
+      },
+      {
+        "name": "收音机开关",
+        "localKey": "enums.keyboard_option.radio_switch"
+      },
+      {
+        "name": "发送1750开关",
+        "localKey": "enums.keyboard_option.send_1750_switch"
+      },
+      {
+        "name": "APRS发送",
+        "localKey": "enums.keyboard_option.aprs_send"
+      },
+      {
+        "name": "APRS短信编辑",
+        "localKey": "enums.keyboard_option.aprs_sms_edit"
+      },
+      {
+        "name": "定位开关",
+        "localKey": "enums.keyboard_option.location_switch"
+      },
+      {
+        "name": "蓝牙开关",
+        "localKey": "enums.keyboard_option.bluetooth_switch"
+      },
+      {
+        "name": "显示时间",
+        "localKey": "enums.keyboard_option.display_time"
+      }
+    ],
+    "key_lock_option": [
+      {
+        "name": "开锁",
+        "localKey": "enums.key_lock_option.unlock"
+      },
+      {
+        "name": "锁定",
+        "localKey": "enums.key_lock_option.lock"
+      }
+    ],
+    "auto_lock_option": [
+      {
+        "name": "关闭",
+        "localKey": "enums.auto_lock_option.close"
+      },
+      {
+        "name": "打开",
+        "localKey": "enums.auto_lock_option.open"
+      }
+    ],
+    "num_0_9": [
+      {
+        "name": "0"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      }
+    ],
+    "noaa_search_option": [
+      {
+        "name": "手动搜台",
+        "localKey": "enums.noaa_search_option.manual"
+      },
+      {
+        "name": "自动搜台",
+        "localKey": "enums.noaa_search_option.auto"
+      }
+    ],
+    "gen_freq_meter_tot_option": [
+      {
+        "name": "8",
+        "value": 8
+      },
+      {
+        "name": "9",
+        "value": 9
+      },
+      {
+        "name": "10",
+        "value": 10
+      },
+      {
+        "name": "11",
+        "value": 11
+      },
+      {
+        "name": "12",
+        "value": 12
+      },
+      {
+        "name": "13",
+        "value": 13
+      },
+      {
+        "name": "14",
+        "value": 14
+      },
+      {
+        "name": "15",
+        "value": 15
+      },
+      {
+        "name": "16",
+        "value": 16
+      },
+      {
+        "name": "17",
+        "value": 17
+      },
+      {
+        "name": "18",
+        "value": 18
+      },
+      {
+        "name": "19",
+        "value": 19
+      },
+      {
+        "name": "20",
+        "value": 20
+      },
+      {
+        "name": "21",
+        "value": 21
+      },
+      {
+        "name": "22",
+        "value": 22
+      },
+      {
+        "name": "23",
+        "value": 23
+      },
+      {
+        "name": "24",
+        "value": 24
+      },
+      {
+        "name": "25",
+        "value": 25
+      },
+      {
+        "name": "26",
+        "value": 26
+      },
+      {
+        "name": "27",
+        "value": 27
+      },
+      {
+        "name": "28",
+        "value": 28
+      },
+      {
+        "name": "29",
+        "value": 29
+      },
+      {
+        "name": "30",
+        "value": 30
+      },
+      {
+        "name": "31",
+        "value": 31
+      },
+      {
+        "name": "32",
+        "value": 32
+      }
+    ],
+    "transmit_limit_time_option": [
+      {
+        "name": "关闭",
+        "localKey": "table.empty_close"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      }
+    ],
+    "num_8_200": [
+      {
+        "name": "8",
+        "value": 8
+      },
+      {
+        "name": "9",
+        "value": 9
+      },
+      {
+        "name": "10",
+        "value": 10
+      },
+      {
+        "name": "11",
+        "value": 11
+      },
+      {
+        "name": "12",
+        "value": 12
+      },
+      {
+        "name": "13",
+        "value": 13
+      },
+      {
+        "name": "14",
+        "value": 14
+      },
+      {
+        "name": "15",
+        "value": 15
+      },
+      {
+        "name": "16",
+        "value": 16
+      },
+      {
+        "name": "17",
+        "value": 17
+      },
+      {
+        "name": "18",
+        "value": 18
+      },
+      {
+        "name": "19",
+        "value": 19
+      },
+      {
+        "name": "20",
+        "value": 20
+      },
+      {
+        "name": "21",
+        "value": 21
+      },
+      {
+        "name": "22",
+        "value": 22
+      },
+      {
+        "name": "23",
+        "value": 23
+      },
+      {
+        "name": "24",
+        "value": 24
+      },
+      {
+        "name": "25",
+        "value": 25
+      },
+      {
+        "name": "26",
+        "value": 26
+      },
+      {
+        "name": "27",
+        "value": 27
+      },
+      {
+        "name": "28",
+        "value": 28
+      },
+      {
+        "name": "29",
+        "value": 29
+      },
+      {
+        "name": "30",
+        "value": 30
+      },
+      {
+        "name": "31",
+        "value": 31
+      },
+      {
+        "name": "32",
+        "value": 32
+      },
+      {
+        "name": "33",
+        "value": 33
+      },
+      {
+        "name": "34",
+        "value": 34
+      },
+      {
+        "name": "35",
+        "value": 35
+      },
+      {
+        "name": "36",
+        "value": 36
+      },
+      {
+        "name": "37",
+        "value": 37
+      },
+      {
+        "name": "38",
+        "value": 38
+      },
+      {
+        "name": "39",
+        "value": 39
+      },
+      {
+        "name": "40",
+        "value": 40
+      },
+      {
+        "name": "41",
+        "value": 41
+      },
+      {
+        "name": "42",
+        "value": 42
+      },
+      {
+        "name": "43",
+        "value": 43
+      },
+      {
+        "name": "44",
+        "value": 44
+      },
+      {
+        "name": "45",
+        "value": 45
+      },
+      {
+        "name": "46",
+        "value": 46
+      },
+      {
+        "name": "47",
+        "value": 47
+      },
+      {
+        "name": "48",
+        "value": 48
+      },
+      {
+        "name": "49",
+        "value": 49
+      },
+      {
+        "name": "50",
+        "value": 50
+      },
+      {
+        "name": "51",
+        "value": 51
+      },
+      {
+        "name": "52",
+        "value": 52
+      },
+      {
+        "name": "53",
+        "value": 53
+      },
+      {
+        "name": "54",
+        "value": 54
+      },
+      {
+        "name": "55",
+        "value": 55
+      },
+      {
+        "name": "56",
+        "value": 56
+      },
+      {
+        "name": "57",
+        "value": 57
+      },
+      {
+        "name": "58",
+        "value": 58
+      },
+      {
+        "name": "59",
+        "value": 59
+      },
+      {
+        "name": "60",
+        "value": 60
+      },
+      {
+        "name": "61",
+        "value": 61
+      },
+      {
+        "name": "62",
+        "value": 62
+      },
+      {
+        "name": "63",
+        "value": 63
+      },
+      {
+        "name": "64",
+        "value": 64
+      },
+      {
+        "name": "65",
+        "value": 65
+      },
+      {
+        "name": "66",
+        "value": 66
+      },
+      {
+        "name": "67",
+        "value": 67
+      },
+      {
+        "name": "68",
+        "value": 68
+      },
+      {
+        "name": "69",
+        "value": 69
+      },
+      {
+        "name": "70",
+        "value": 70
+      },
+      {
+        "name": "71",
+        "value": 71
+      },
+      {
+        "name": "72",
+        "value": 72
+      },
+      {
+        "name": "73",
+        "value": 73
+      },
+      {
+        "name": "74",
+        "value": 74
+      },
+      {
+        "name": "75",
+        "value": 75
+      },
+      {
+        "name": "76",
+        "value": 76
+      },
+      {
+        "name": "77",
+        "value": 77
+      },
+      {
+        "name": "78",
+        "value": 78
+      },
+      {
+        "name": "79",
+        "value": 79
+      },
+      {
+        "name": "80",
+        "value": 80
+      },
+      {
+        "name": "81",
+        "value": 81
+      },
+      {
+        "name": "82",
+        "value": 82
+      },
+      {
+        "name": "83",
+        "value": 83
+      },
+      {
+        "name": "84",
+        "value": 84
+      },
+      {
+        "name": "85",
+        "value": 85
+      },
+      {
+        "name": "86",
+        "value": 86
+      },
+      {
+        "name": "87",
+        "value": 87
+      },
+      {
+        "name": "88",
+        "value": 88
+      },
+      {
+        "name": "89",
+        "value": 89
+      },
+      {
+        "name": "90",
+        "value": 90
+      },
+      {
+        "name": "91",
+        "value": 91
+      },
+      {
+        "name": "92",
+        "value": 92
+      },
+      {
+        "name": "93",
+        "value": 93
+      },
+      {
+        "name": "94",
+        "value": 94
+      },
+      {
+        "name": "95",
+        "value": 95
+      },
+      {
+        "name": "96",
+        "value": 96
+      },
+      {
+        "name": "97",
+        "value": 97
+      },
+      {
+        "name": "98",
+        "value": 98
+      },
+      {
+        "name": "99",
+        "value": 99
+      },
+      {
+        "name": "100",
+        "value": 100
+      },
+      {
+        "name": "101",
+        "value": 101
+      },
+      {
+        "name": "102",
+        "value": 102
+      },
+      {
+        "name": "103",
+        "value": 103
+      },
+      {
+        "name": "104",
+        "value": 104
+      },
+      {
+        "name": "105",
+        "value": 105
+      },
+      {
+        "name": "106",
+        "value": 106
+      },
+      {
+        "name": "107",
+        "value": 107
+      },
+      {
+        "name": "108",
+        "value": 108
+      },
+      {
+        "name": "109",
+        "value": 109
+      },
+      {
+        "name": "110",
+        "value": 110
+      },
+      {
+        "name": "111",
+        "value": 111
+      },
+      {
+        "name": "112",
+        "value": 112
+      },
+      {
+        "name": "113",
+        "value": 113
+      },
+      {
+        "name": "114",
+        "value": 114
+      },
+      {
+        "name": "115",
+        "value": 115
+      },
+      {
+        "name": "116",
+        "value": 116
+      },
+      {
+        "name": "117",
+        "value": 117
+      },
+      {
+        "name": "118",
+        "value": 118
+      },
+      {
+        "name": "119",
+        "value": 119
+      },
+      {
+        "name": "120",
+        "value": 120
+      },
+      {
+        "name": "121",
+        "value": 121
+      },
+      {
+        "name": "122",
+        "value": 122
+      },
+      {
+        "name": "123",
+        "value": 123
+      },
+      {
+        "name": "124",
+        "value": 124
+      },
+      {
+        "name": "125",
+        "value": 125
+      },
+      {
+        "name": "126",
+        "value": 126
+      },
+      {
+        "name": "127",
+        "value": 127
+      },
+      {
+        "name": "128",
+        "value": 128
+      },
+      {
+        "name": "129",
+        "value": 129
+      },
+      {
+        "name": "130",
+        "value": 130
+      },
+      {
+        "name": "131",
+        "value": 131
+      },
+      {
+        "name": "132",
+        "value": 132
+      },
+      {
+        "name": "133",
+        "value": 133
+      },
+      {
+        "name": "134",
+        "value": 134
+      },
+      {
+        "name": "135",
+        "value": 135
+      },
+      {
+        "name": "136",
+        "value": 136
+      },
+      {
+        "name": "137",
+        "value": 137
+      },
+      {
+        "name": "138",
+        "value": 138
+      },
+      {
+        "name": "139",
+        "value": 139
+      },
+      {
+        "name": "140",
+        "value": 140
+      },
+      {
+        "name": "141",
+        "value": 141
+      },
+      {
+        "name": "142",
+        "value": 142
+      },
+      {
+        "name": "143",
+        "value": 143
+      },
+      {
+        "name": "144",
+        "value": 144
+      },
+      {
+        "name": "145",
+        "value": 145
+      },
+      {
+        "name": "146",
+        "value": 146
+      },
+      {
+        "name": "147",
+        "value": 147
+      },
+      {
+        "name": "148",
+        "value": 148
+      },
+      {
+        "name": "149",
+        "value": 149
+      },
+      {
+        "name": "150",
+        "value": 150
+      },
+      {
+        "name": "151",
+        "value": 151
+      },
+      {
+        "name": "152",
+        "value": 152
+      },
+      {
+        "name": "153",
+        "value": 153
+      },
+      {
+        "name": "154",
+        "value": 154
+      },
+      {
+        "name": "155",
+        "value": 155
+      },
+      {
+        "name": "156",
+        "value": 156
+      },
+      {
+        "name": "157",
+        "value": 157
+      },
+      {
+        "name": "158",
+        "value": 158
+      },
+      {
+        "name": "159",
+        "value": 159
+      },
+      {
+        "name": "160",
+        "value": 160
+      },
+      {
+        "name": "161",
+        "value": 161
+      },
+      {
+        "name": "162",
+        "value": 162
+      },
+      {
+        "name": "163",
+        "value": 163
+      },
+      {
+        "name": "164",
+        "value": 164
+      },
+      {
+        "name": "165",
+        "value": 165
+      },
+      {
+        "name": "166",
+        "value": 166
+      },
+      {
+        "name": "167",
+        "value": 167
+      },
+      {
+        "name": "168",
+        "value": 168
+      },
+      {
+        "name": "169",
+        "value": 169
+      },
+      {
+        "name": "170",
+        "value": 170
+      },
+      {
+        "name": "171",
+        "value": 171
+      },
+      {
+        "name": "172",
+        "value": 172
+      },
+      {
+        "name": "173",
+        "value": 173
+      },
+      {
+        "name": "174",
+        "value": 174
+      },
+      {
+        "name": "175",
+        "value": 175
+      },
+      {
+        "name": "176",
+        "value": 176
+      },
+      {
+        "name": "177",
+        "value": 177
+      },
+      {
+        "name": "178",
+        "value": 178
+      },
+      {
+        "name": "179",
+        "value": 179
+      },
+      {
+        "name": "180",
+        "value": 180
+      },
+      {
+        "name": "181",
+        "value": 181
+      },
+      {
+        "name": "182",
+        "value": 182
+      },
+      {
+        "name": "183",
+        "value": 183
+      },
+      {
+        "name": "184",
+        "value": 184
+      },
+      {
+        "name": "185",
+        "value": 185
+      },
+      {
+        "name": "186",
+        "value": 186
+      },
+      {
+        "name": "187",
+        "value": 187
+      },
+      {
+        "name": "188",
+        "value": 188
+      },
+      {
+        "name": "189",
+        "value": 189
+      },
+      {
+        "name": "190",
+        "value": 190
+      },
+      {
+        "name": "191",
+        "value": 191
+      },
+      {
+        "name": "192",
+        "value": 192
+      },
+      {
+        "name": "193",
+        "value": 193
+      },
+      {
+        "name": "194",
+        "value": 194
+      },
+      {
+        "name": "195",
+        "value": 195
+      },
+      {
+        "name": "196",
+        "value": 196
+      },
+      {
+        "name": "197",
+        "value": 197
+      },
+      {
+        "name": "198",
+        "value": 198
+      },
+      {
+        "name": "199",
+        "value": 199
+      },
+      {
+        "name": "200",
+        "value": 200
+      }
+    ],
+    "num_0_4": [
+      {
+        "name": "1",
+        "value": 0
+      },
+      {
+        "name": "2",
+        "value": 1
+      },
+      {
+        "name": "3",
+        "value": 2
+      },
+      {
+        "name": "4",
+        "value": 3
+      },
+      {
+        "name": "5",
+        "value": 4
+      }
+    ],
+    "time_zone_option": [
+      {
+        "name": "-11:30"
+      },
+      {
+        "name": "-11:00"
+      },
+      {
+        "name": "-10:30"
+      },
+      {
+        "name": "-10:00"
+      },
+      {
+        "name": "-09:30"
+      },
+      {
+        "name": "-09:00"
+      },
+      {
+        "name": "-08:30"
+      },
+      {
+        "name": "-08:00"
+      },
+      {
+        "name": "-07:30"
+      },
+      {
+        "name": "-07:00"
+      },
+      {
+        "name": "-06:30"
+      },
+      {
+        "name": "-06:00"
+      },
+      {
+        "name": "-05:30"
+      },
+      {
+        "name": "-05:00"
+      },
+      {
+        "name": "-04:30"
+      },
+      {
+        "name": "-04:00"
+      },
+      {
+        "name": "-03:30"
+      },
+      {
+        "name": "-03:00"
+      },
+      {
+        "name": "-02:30"
+      },
+      {
+        "name": "-02:00"
+      },
+      {
+        "name": "-01:30"
+      },
+      {
+        "name": "-01:00"
+      },
+      {
+        "name": "-00:30"
+      },
+      {
+        "name": "+00:00"
+      },
+      {
+        "name": "+00:30"
+      },
+      {
+        "name": "+01:00"
+      },
+      {
+        "name": "+01:30"
+      },
+      {
+        "name": "+02:00"
+      },
+      {
+        "name": "+02:30"
+      },
+      {
+        "name": "+03:00"
+      },
+      {
+        "name": "+03:30"
+      },
+      {
+        "name": "+04:00"
+      },
+      {
+        "name": "+04:30"
+      },
+      {
+        "name": "+05:00"
+      },
+      {
+        "name": "+05:30"
+      },
+      {
+        "name": "+06:00"
+      },
+      {
+        "name": "+06:30"
+      },
+      {
+        "name": "+07:00"
+      },
+      {
+        "name": "+07:30"
+      },
+      {
+        "name": "+08:00"
+      },
+      {
+        "name": "+08:30"
+      },
+      {
+        "name": "+09:00"
+      },
+      {
+        "name": "+09:30"
+      },
+      {
+        "name": "+10:00"
+      },
+      {
+        "name": "+10:30"
+      },
+      {
+        "name": "+11:00"
+      },
+      {
+        "name": "+11:30"
+      },
+      {
+        "name": "+12:00"
+      }
+    ],
+    "power_saving_mode_option": [
+      {
+        "name": "关闭",
+        "localKey": "enums.power_saving_mode.close"
+      },
+      {
+        "name": "1:1"
+      },
+      {
+        "name": "1:2"
+      },
+      {
+        "name": "1:3"
+      },
+      {
+        "name": "1:4"
+      }
+    ],
+    "auto_backlight_mode_option": [
+      {
+        "name": "关闭",
+        "localKey": "enums.auto_backlight_mode.close"
+      },
+      {
+        "name": "1s"
+      },
+      {
+        "name": "2s"
+      },
+      {
+        "name": "3s"
+      },
+      {
+        "name": "4s"
+      },
+      {
+        "name": "5s"
+      },
+      {
+        "name": "10s"
+      },
+      {
+        "name": "15s"
+      },
+      {
+        "name": "20s"
+      },
+      {
+        "name": "25s"
+      },
+      {
+        "name": "30s"
+      },
+      {
+        "name": "背光常开",
+        "localKey": "enums.auto_backlight_mode.always"
+      }
+    ],
+    "scan_restore_mode_option": [
+      {
+        "name": "超时恢复",
+        "localKey": "enums.scan_restore_mode.timeout"
+      },
+      {
+        "name": "载波消失恢复",
+        "localKey": "enums.scan_restore_mode.carrier_lost"
+      },
+      {
+        "name": "扫描停止",
+        "localKey": "enums.scan_restore_mode.scan_stop"
+      }
+    ],
+    "alarm_mode_option": [
+      {
+        "name": "本地告警",
+        "localKey": "enums.alarm_mode.local_alarm"
+      },
+      {
+        "name": "远端告警",
+        "localKey": "enums.alarm_mode.remote_alarm"
+      }
+    ],
+    "main_channel_option": [
+      {
+        "name": "A"
+      },
+      {
+        "name": "B"
+      }
+    ],
+    "channel_show_mode_option": [
+      {
+        "name": "显示信道频率",
+        "localKey": "enums.channel_show_mode.frequency"
+      },
+      {
+        "name": "显示信道ID",
+        "localKey": "enums.channel_show_mode.id"
+      },
+      {
+        "name": "显示信道名称",
+        "localKey": "enums.channel_show_mode.name"
+      },
+      {
+        "name": "频率+信道名称",
+        "localKey": "enums.channel_show_mode.frequency_and_name"
+      }
+    ],
+    "radio_work_mode_option": [
+      {
+        "name": "收音机+信道接收",
+        "localKey": "enums.radio_work_mode_option.radio_and_channel_rx"
+      },
+      {
+        "name": "收音机单独工作",
+        "localKey": "enums.radio_work_mode_option.radio_standalone"
+      }
+    ],
+    "beacon_source_option": [
+      {
+        "name": "GPS"
+      },
+      {
+        "name": "固定信标",
+        "localKey": "enums.beacon_source_option.fixed_beacon"
+      },
+      {
+        "name": "蓝牙",
+        "localKey": "enums.beacon_source_option.bluetooth"
+      }
+    ],
+    "northSouthLatitude": [
+      {
+        "name": "N"
+      },
+      {
+        "name": "S"
+      }
+    ],
+    "eastWestLongitude": [
+      {
+        "name": "E"
+      },
+      {
+        "name": "W"
+      }
+    ],
+    "bandwidth": [
+      {
+        "name": "25KHz"
+      },
+      {
+        "name": "12.5KHz"
+      }
+    ],
+    "num_0_15": [
+      {
+        "name": "0"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      }
+    ],
+    "audible_type": [
+      {
+        "name": "无",
+        "localKey": "table.empty_none"
+      },
+      {
+        "name": "模拟亚音",
+        "localKey": "enums.audible_type.analog_sub_audio"
+      },
+      {
+        "name": "数字亚音",
+        "localKey": "enums.audible_type.digital_sub_audio"
+      },
+      {
+        "name": "反向数字亚音",
+        "localKey": "enums.audible_type.reverse_digital_sub_audio"
+      }
+    ],
+    "simulated_subAudible": [
+      {
+        "name": "63",
+        "value": 630
+      },
+      {
+        "name": "67.0",
+        "value": 670
+      },
+      {
+        "name": "69.3",
+        "value": 693
+      },
+      {
+        "name": "71.9",
+        "value": 719
+      },
+      {
+        "name": "74.4",
+        "value": 744
+      },
+      {
+        "name": "77.0",
+        "value": 770
+      },
+      {
+        "name": "79.7",
+        "value": 797
+      },
+      {
+        "name": "82.5",
+        "value": 825
+      },
+      {
+        "name": "85.4",
+        "value": 854
+      },
+      {
+        "name": "88.5",
+        "value": 885
+      },
+      {
+        "name": "91.5",
+        "value": 915
+      },
+      {
+        "name": "94.8",
+        "value": 948
+      },
+      {
+        "name": "97.4",
+        "value": 974
+      },
+      {
+        "name": "100.0",
+        "value": 1000
+      },
+      {
+        "name": "103.5",
+        "value": 1035
+      },
+      {
+        "name": "107.2",
+        "value": 1072
+      },
+      {
+        "name": "110.9",
+        "value": 1109
+      },
+      {
+        "name": "114.8",
+        "value": 1148
+      },
+      {
+        "name": "118.8",
+        "value": 1188
+      },
+      {
+        "name": "123.0",
+        "value": 1230
+      },
+      {
+        "name": "127.3",
+        "value": 1273
+      },
+      {
+        "name": "131.8",
+        "value": 1318
+      },
+      {
+        "name": "136.5",
+        "value": 1365
+      },
+      {
+        "name": "141.3",
+        "value": 1413
+      },
+      {
+        "name": "146.2",
+        "value": 1462
+      },
+      {
+        "name": "151.4",
+        "value": 1514
+      },
+      {
+        "name": "156.7",
+        "value": 1567
+      },
+      {
+        "name": "159.8",
+        "value": 1598
+      },
+      {
+        "name": "162.2",
+        "value": 1622
+      },
+      {
+        "name": "165.5",
+        "value": 1655
+      },
+      {
+        "name": "167.9",
+        "value": 1679
+      },
+      {
+        "name": "171.3",
+        "value": 1713
+      },
+      {
+        "name": "173.8",
+        "value": 1738
+      },
+      {
+        "name": "177.3",
+        "value": 1773
+      },
+      {
+        "name": "179.9",
+        "value": 1799
+      },
+      {
+        "name": "183.5",
+        "value": 1835
+      },
+      {
+        "name": "186.2",
+        "value": 1862
+      },
+      {
+        "name": "189.9",
+        "value": 1899
+      },
+      {
+        "name": "192.8",
+        "value": 1928
+      },
+      {
+        "name": "196.6",
+        "value": 1966
+      },
+      {
+        "name": "199.5",
+        "value": 1995
+      },
+      {
+        "name": "203.5",
+        "value": 2035
+      },
+      {
+        "name": "206.5",
+        "value": 2065
+      },
+      {
+        "name": "210.7",
+        "value": 2107
+      },
+      {
+        "name": "218.1",
+        "value": 2181
+      },
+      {
+        "name": "225.7",
+        "value": 2257
+      },
+      {
+        "name": "229.1",
+        "value": 2291
+      },
+      {
+        "name": "233.6",
+        "value": 2336
+      },
+      {
+        "name": "241.8",
+        "value": 2418
+      },
+      {
+        "name": "250.3",
+        "value": 2503
+      },
+      {
+        "name": "254.1",
+        "value": 2541
+      }
+    ],
+    "digital_subAudible": [
+      {
+        "name": "017",
+        "value": 15
+      },
+      {
+        "name": "023",
+        "value": 19
+      },
+      {
+        "name": "025",
+        "value": 21
+      },
+      {
+        "name": "026",
+        "value": 22
+      },
+      {
+        "name": "031",
+        "value": 25
+      },
+      {
+        "name": "032",
+        "value": 26
+      },
+      {
+        "name": "036",
+        "value": 30
+      },
+      {
+        "name": "043",
+        "value": 35
+      },
+      {
+        "name": "047",
+        "value": 39
+      },
+      {
+        "name": "050",
+        "value": 40
+      },
+      {
+        "name": "051",
+        "value": 41
+      },
+      {
+        "name": "053",
+        "value": 43
+      },
+      {
+        "name": "054",
+        "value": 44
+      },
+      {
+        "name": "065",
+        "value": 53
+      },
+      {
+        "name": "071",
+        "value": 57
+      },
+      {
+        "name": "072",
+        "value": 58
+      },
+      {
+        "name": "073",
+        "value": 59
+      },
+      {
+        "name": "074",
+        "value": 60
+      },
+      {
+        "name": "114",
+        "value": 76
+      },
+      {
+        "name": "115",
+        "value": 77
+      },
+      {
+        "name": "116",
+        "value": 78
+      },
+      {
+        "name": "122",
+        "value": 82
+      },
+      {
+        "name": "125",
+        "value": 85
+      },
+      {
+        "name": "131",
+        "value": 89
+      },
+      {
+        "name": "132",
+        "value": 90
+      },
+      {
+        "name": "134",
+        "value": 92
+      },
+      {
+        "name": "143",
+        "value": 99
+      },
+      {
+        "name": "145",
+        "value": 101
+      },
+      {
+        "name": "152",
+        "value": 106
+      },
+      {
+        "name": "155",
+        "value": 109
+      },
+      {
+        "name": "156",
+        "value": 110
+      },
+      {
+        "name": "162",
+        "value": 114
+      },
+      {
+        "name": "165",
+        "value": 117
+      },
+      {
+        "name": "172",
+        "value": 122
+      },
+      {
+        "name": "174",
+        "value": 124
+      },
+      {
+        "name": "205",
+        "value": 133
+      },
+      {
+        "name": "212",
+        "value": 138
+      },
+      {
+        "name": "223",
+        "value": 147
+      },
+      {
+        "name": "225",
+        "value": 149
+      },
+      {
+        "name": "226",
+        "value": 150
+      },
+      {
+        "name": "243",
+        "value": 163
+      },
+      {
+        "name": "244",
+        "value": 164
+      },
+      {
+        "name": "245",
+        "value": 165
+      },
+      {
+        "name": "246",
+        "value": 166
+      },
+      {
+        "name": "251",
+        "value": 169
+      },
+      {
+        "name": "252",
+        "value": 170
+      },
+      {
+        "name": "255",
+        "value": 173
+      },
+      {
+        "name": "261",
+        "value": 177
+      },
+      {
+        "name": "263",
+        "value": 179
+      },
+      {
+        "name": "265",
+        "value": 181
+      },
+      {
+        "name": "266",
+        "value": 182
+      },
+      {
+        "name": "271",
+        "value": 185
+      },
+      {
+        "name": "274",
+        "value": 188
+      },
+      {
+        "name": "306",
+        "value": 198
+      },
+      {
+        "name": "311",
+        "value": 201
+      },
+      {
+        "name": "315",
+        "value": 205
+      },
+      {
+        "name": "325",
+        "value": 213
+      },
+      {
+        "name": "331",
+        "value": 217
+      },
+      {
+        "name": "332",
+        "value": 218
+      },
+      {
+        "name": "343",
+        "value": 227
+      },
+      {
+        "name": "346",
+        "value": 230
+      },
+      {
+        "name": "351",
+        "value": 233
+      },
+      {
+        "name": "356",
+        "value": 238
+      },
+      {
+        "name": "364",
+        "value": 244
+      },
+      {
+        "name": "365",
+        "value": 245
+      },
+      {
+        "name": "371",
+        "value": 249
+      },
+      {
+        "name": "411",
+        "value": 265
+      },
+      {
+        "name": "412",
+        "value": 266
+      },
+      {
+        "name": "413",
+        "value": 267
+      },
+      {
+        "name": "423",
+        "value": 275
+      },
+      {
+        "name": "431",
+        "value": 281
+      },
+      {
+        "name": "432",
+        "value": 282
+      },
+      {
+        "name": "445",
+        "value": 293
+      },
+      {
+        "name": "446",
+        "value": 294
+      },
+      {
+        "name": "452",
+        "value": 298
+      },
+      {
+        "name": "454",
+        "value": 300
+      },
+      {
+        "name": "455",
+        "value": 301
+      },
+      {
+        "name": "462",
+        "value": 306
+      },
+      {
+        "name": "464",
+        "value": 308
+      },
+      {
+        "name": "465",
+        "value": 309
+      },
+      {
+        "name": "466",
+        "value": 310
+      },
+      {
+        "name": "503",
+        "value": 323
+      },
+      {
+        "name": "506",
+        "value": 326
+      },
+      {
+        "name": "516",
+        "value": 334
+      },
+      {
+        "name": "523",
+        "value": 339
+      },
+      {
+        "name": "526",
+        "value": 342
+      },
+      {
+        "name": "532",
+        "value": 346
+      },
+      {
+        "name": "546",
+        "value": 358
+      },
+      {
+        "name": "565",
+        "value": 373
+      },
+      {
+        "name": "606",
+        "value": 390
+      },
+      {
+        "name": "612",
+        "value": 394
+      },
+      {
+        "name": "624",
+        "value": 404
+      },
+      {
+        "name": "627",
+        "value": 407
+      },
+      {
+        "name": "631",
+        "value": 409
+      },
+      {
+        "name": "632",
+        "value": 410
+      },
+      {
+        "name": "645",
+        "value": 421
+      },
+      {
+        "name": "654",
+        "value": 428
+      },
+      {
+        "name": "662",
+        "value": 434
+      },
+      {
+        "name": "664",
+        "value": 436
+      },
+      {
+        "name": "703",
+        "value": 451
+      },
+      {
+        "name": "712",
+        "value": 458
+      },
+      {
+        "name": "723",
+        "value": 467
+      },
+      {
+        "name": "731",
+        "value": 473
+      },
+      {
+        "name": "732",
+        "value": 474
+      },
+      {
+        "name": "734",
+        "value": 476
+      },
+      {
+        "name": "743",
+        "value": 483
+      },
+      {
+        "name": "754",
+        "value": 492
+      }
+    ],
+    "empty": [
+      {
+        "name": "无",
+        "localKey": "table.empty_none"
+      }
+    ],
+    "aprs_symbol": [
+      {
+        "name": "Police"
+      },
+      {
+        "name": "Digi"
+      },
+      {
+        "name": "Phone"
+      },
+      {
+        "name": "DXCluster"
+      },
+      {
+        "name": "HF Gateway"
+      },
+      {
+        "name": "Small Aircraft"
+      },
+      {
+        "name": "Mobile Satellite"
+      },
+      {
+        "name": "Snowmobile"
+      },
+      {
+        "name": "Red Cross"
+      },
+      {
+        "name": "Boy Scouts"
+      },
+      {
+        "name": "House QTH (VHF)"
+      },
+      {
+        "name": "X"
+      },
+      {
+        "name": "Dot"
+      },
+      {
+        "name": "Numerical CircleO"
+      },
+      {
+        "name": "Numerical Circle1"
+      },
+      {
+        "name": "Numerical Circle2"
+      },
+      {
+        "name": "Numerical Circle3"
+      },
+      {
+        "name": "Numerical Circle4"
+      },
+      {
+        "name": "Numerical Circle5"
+      },
+      {
+        "name": "Numerical Circle6"
+      },
+      {
+        "name": "Numerical Circle7"
+      },
+      {
+        "name": "Numerical Circle8"
+      },
+      {
+        "name": "Numerical Circle9"
+      },
+      {
+        "name": "Fire"
+      },
+      {
+        "name": "Campground"
+      },
+      {
+        "name": "Motorcycle"
+      },
+      {
+        "name": "Railroad Engine"
+      },
+      {
+        "name": "Car"
+      },
+      {
+        "name": "File Server"
+      },
+      {
+        "name": "(dot)"
+      },
+      {
+        "name": "Aid Station"
+      },
+      {
+        "name": "BBS"
+      },
+      {
+        "name": "Canoe"
+      },
+      {
+        "name": "Emergency"
+      },
+      {
+        "name": "Digi(green star)"
+      },
+      {
+        "name": "Bank or ATM"
+      },
+      {
+        "name": "HF Gateway"
+      },
+      {
+        "name": "Crash Site"
+      },
+      {
+        "name": "Cloudy"
+      },
+      {
+        "name": "Snow"
+      },
+      {
+        "name": "Church"
+      },
+      {
+        "name": "Girl Scouts"
+      },
+      {
+        "name": "House (HF)"
+      },
+      {
+        "name": "indeterminate"
+      },
+      {
+        "name": "Circle"
+      },
+      {
+        "name": "Gas Station"
+      },
+      {
+        "name": "Hail"
+      },
+      {
+        "name": "Park/Picnic Area"
+      },
+      {
+        "name": "NWS Advisory"
+      },
+      {
+        "name": "Car"
+      },
+      {
+        "name": "Information Kiosk"
+      },
+      {
+        "name": "Hurricane"
+      },
+      {
+        "name": "Box"
+      },
+      {
+        "name": "Blowing Snow"
+      },
+      {
+        "name": "Coastguard"
+      },
+      {
+        "name": "Eyeball"
+      },
+      {
+        "name": "Grid Square"
+      },
+      {
+        "name": "Hotel"
+      },
+      {
+        "name": "TCP/IP"
+      },
+      {
+        "name": "School"
+      },
+      {
+        "name": "MacAPRS"
+      },
+      {
+        "name": "NTS Station"
+      },
+      {
+        "name": "Balloon"
+      },
+      {
+        "name": "Police"
+      },
+      {
+        "name": "Recreational Vehicle"
+      },
+      {
+        "name": "Space Shuttle"
+      },
+      {
+        "name": "SSTV "
+      },
+      {
+        "name": "Bus"
+      },
+      {
+        "name": "ATV"
+      },
+      {
+        "name": "Weather Service"
+      },
+      {
+        "name": "Helicopter"
+      },
+      {
+        "name": "Yacht (sail boat)"
+      },
+      {
+        "name": "WinAPRS"
+      },
+      {
+        "name": "Person"
+      },
+      {
+        "name": "Triangle(DF)"
+      },
+      {
+        "name": "PBBS"
+      },
+      {
+        "name": "Large Aircraft"
+      },
+      {
+        "name": "Weather Station"
+      },
+      {
+        "name": "Dish Antenna"
+      },
+      {
+        "name": "Ambulance"
+      },
+      {
+        "name": "Bicycle"
+      },
+      {
+        "name": "Dual Garage"
+      },
+      {
+        "name": "Horse (equestrian)"
+      },
+      {
+        "name": "Fire Truck"
+      },
+      {
+        "name": "Drizzle"
+      },
+      {
+        "name": "Smoke"
+      },
+      {
+        "name": "Freezing Rain"
+      },
+      {
+        "name": "Snow Shower"
+      },
+      {
+        "name": "Haze"
+      },
+      {
+        "name": "Rain Shower"
+      },
+      {
+        "name": "Lightning"
+      },
+      {
+        "name": "Kenwood"
+      },
+      {
+        "name": "Lighthouse"
+      },
+      {
+        "name": "Navigation Buoy"
+      },
+      {
+        "name": "Parking"
+      },
+      {
+        "name": "Earthquake"
+      },
+      {
+        "name": "Restaurant"
+      },
+      {
+        "name": "Satellite/PACsat"
+      },
+      {
+        "name": "Thunderstorm"
+      },
+      {
+        "name": "Sunny"
+      },
+      {
+        "name": "VORTAC Nav Aid"
+      },
+      {
+        "name": "NWS Site"
+      },
+      {
+        "name": "Pharmacy Rx"
+      },
+      {
+        "name": "Wall Cloud"
+      },
+      {
+        "name": "Aircraft"
+      },
+      {
+        "name": "WX Stn with digi"
+      },
+      {
+        "name": "Rain"
+      },
+      {
+        "name": "A=ARRL"
+      },
+      {
+        "name": "Blowing Dust/Sand"
+      },
+      {
+        "name": "Civil Defense"
+      },
+      {
+        "name": "DX Spot"
+      },
+      {
+        "name": "Sleet"
+      },
+      {
+        "name": "Funnel Cloud"
+      },
+      {
+        "name": "Glider"
+      },
+      {
+        "name": "Hospital"
+      },
+      {
+        "name": "IOTA"
+      },
+      {
+        "name": "Jeep"
+      },
+      {
+        "name": "Truck"
+      },
+      {
+        "name": "Mic-repeater"
+      },
+      {
+        "name": "Node"
+      },
+      {
+        "name": "Emergency"
+      },
+      {
+        "name": "Rover (puppy dog)"
+      },
+      {
+        "name": "Grid Square"
+      },
+      {
+        "name": "Antenna"
+      },
+      {
+        "name": "Ship (power boat)"
+      },
+      {
+        "name": "Truck Stop"
+      },
+      {
+        "name": "Truck (18-wheeler)"
+      },
+      {
+        "name": "Van"
+      },
+      {
+        "name": "Water Station"
+      },
+      {
+        "name": "X-APRS (Unix)"
+      },
+      {
+        "name": "Yagi at QTH"
+      },
+      {
+        "name": "Gale Flags"
+      },
+      {
+        "name": "Ham Store"
+      },
+      {
+        "name": "Indoor short"
+      },
+      {
+        "name": "Work Zone"
+      },
+      {
+        "name": "Area Symbols"
+      },
+      {
+        "name": "Value Signpost"
+      },
+      {
+        "name": "Triangle"
+      },
+      {
+        "name": "Small Circle"
+      },
+      {
+        "name": "Partly Cloudy"
+      },
+      {
+        "name": "Restrooms"
+      },
+      {
+        "name": "Ship/Boat"
+      },
+      {
+        "name": "Tornado"
+      },
+      {
+        "name": "Truck"
+      },
+      {
+        "name": "Van"
+      },
+      {
+        "name": "Flooding"
+      },
+      {
+        "name": "Fog"
+      },
+      {
+        "name": "QuanSheng"
+      }
+    ],
+    "power_mode": [
+      {
+        "name": "低功率",
+        "localKey": "enums.low_power"
+      },
+      {
+        "name": "中功率",
+        "localKey": "enums.medium_power"
+      },
+      {
+        "name": "高功率",
+        "localKey": "enums.high_power"
+      }
+    ],
+    "power_mode_v2": [
+      {
+        "name": "低功率",
+        "localKey": "enums.low_power"
+      },
+      {
+        "name": "高功率",
+        "localKey": "enums.high_power"
+      },
+      {
+        "name": "超高功率",
+        "localKey": "enums.ultra_high_power"
+      }
+    ],
+    "pttid_option": [
+      {
+        "name": "关闭",
+        "localKey": "enums.pttid_option.close"
+      },
+      {
+        "name": "开始",
+        "localKey": "enums.pttid_option.start"
+      },
+      {
+        "name": "结束",
+        "localKey": "enums.pttid_option.end"
+      },
+      {
+        "name": "开始和结束",
+        "localKey": "enums.pttid_option.start_and_end"
+      }
+    ],
+    "demode_option": [
+      {
+        "name": "FM"
+      },
+      {
+        "name": "AM"
+      },
+      {
+        "name": "CW"
+      }
+    ],
+    "radio_demode_option": [
+      {
+        "name": "AM",
+        "value": 1
+      },
+      {
+        "name": "LSB",
+        "value": 2
+      },
+      {
+        "name": "USB",
+        "value": 3
+      }
+    ],
+    "step_frequency_option": [
+      {
+        "name": "1K"
+      },
+      {
+        "name": "1.5K"
+      },
+      {
+        "name": "2K"
+      },
+      {
+        "name": "2.5K"
+      },
+      {
+        "name": "5K"
+      },
+      {
+        "name": "6.25K"
+      },
+      {
+        "name": "8.33K"
+      },
+      {
+        "name": "9K"
+      },
+      {
+        "name": "10K"
+      },
+      {
+        "name": "12.5K"
+      },
+      {
+        "name": "15K"
+      },
+      {
+        "name": "20K"
+      },
+      {
+        "name": "25K"
+      }
+    ],
+    "signal_system_option": [
+      {
+        "name": "DTMF"
+      },
+      {
+        "name": "5TONE"
+      }
+    ],
+    "sencryption_option": [
+      {
+        "name": "关闭",
+        "localKey": "enums.sencryption_option.close"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      }
+    ],
+    "frequency_difference_direction_option": [
+      {
+        "name": "无",
+        "localKey": "enums.frequency_difference_direction_option.none"
+      },
+      {
+        "name": "+"
+      },
+      {
+        "name": "-"
+      }
+    ],
+    "aprs_ptt_control_option": [
+      {
+        "name": "无",
+        "localKey": "enums.aprs_ptt_control_option.none"
+      },
+      {
+        "name": "开始",
+        "localKey": "enums.aprs_ptt_control_option.start"
+      },
+      {
+        "name": "结束",
+        "localKey": "enums.aprs_ptt_control_option.end"
+      }
+    ],
+    "aprs_tran_channel_option": [
+      {
+        "name": "当前信道",
+        "localKey": "enums.aprs_tran_channel_option.current_channel"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      }
+    ],
+    "dtmf_separator_option": [
+      {
+        "name": "无",
+        "value": 0,
+        "localKey": "enums.dtmf_separator_option.none"
+      },
+      {
+        "name": "A",
+        "value": "A"
+      },
+      {
+        "name": "B",
+        "value": "B"
+      },
+      {
+        "name": "C",
+        "value": "C"
+      },
+      {
+        "name": "D",
+        "value": "D"
+      },
+      {
+        "name": "*",
+        "value": "*"
+      },
+      {
+        "name": "#",
+        "value": "#"
+      }
+    ],
+    "group_code_option": [
+      {
+        "name": "A",
+        "value": "A"
+      },
+      {
+        "name": "B",
+        "value": "B"
+      },
+      {
+        "name": "C",
+        "value": "C"
+      },
+      {
+        "name": "D",
+        "value": "D"
+      },
+      {
+        "name": "*",
+        "value": "*"
+      },
+      {
+        "name": "#",
+        "value": "#"
+      }
+    ],
+    "5tone_group_code_option": [
+      {
+        "name": "A",
+        "value": "A"
+      },
+      {
+        "name": "B",
+        "value": "B"
+      },
+      {
+        "name": "C",
+        "value": "C"
+      },
+      {
+        "name": "D",
+        "value": "D"
+      },
+      {
+        "name": "E",
+        "value": "E"
+      }
+    ],
+    "num_0_60": [
+      {
+        "name": "0"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "16"
+      },
+      {
+        "name": "17"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "19"
+      },
+      {
+        "name": "20"
+      },
+      {
+        "name": "21"
+      },
+      {
+        "name": "22"
+      },
+      {
+        "name": "23"
+      },
+      {
+        "name": "24"
+      },
+      {
+        "name": "25"
+      },
+      {
+        "name": "26"
+      },
+      {
+        "name": "27"
+      },
+      {
+        "name": "28"
+      },
+      {
+        "name": "29"
+      },
+      {
+        "name": "30"
+      },
+      {
+        "name": "31"
+      },
+      {
+        "name": "32"
+      },
+      {
+        "name": "33"
+      },
+      {
+        "name": "34"
+      },
+      {
+        "name": "35"
+      },
+      {
+        "name": "36"
+      },
+      {
+        "name": "37"
+      },
+      {
+        "name": "38"
+      },
+      {
+        "name": "39"
+      },
+      {
+        "name": "40"
+      },
+      {
+        "name": "41"
+      },
+      {
+        "name": "42"
+      },
+      {
+        "name": "43"
+      },
+      {
+        "name": "44"
+      },
+      {
+        "name": "45"
+      },
+      {
+        "name": "46"
+      },
+      {
+        "name": "47"
+      },
+      {
+        "name": "48"
+      },
+      {
+        "name": "49"
+      },
+      {
+        "name": "50"
+      },
+      {
+        "name": "51"
+      },
+      {
+        "name": "52"
+      },
+      {
+        "name": "53"
+      },
+      {
+        "name": "54"
+      },
+      {
+        "name": "55"
+      },
+      {
+        "name": "56"
+      },
+      {
+        "name": "57"
+      },
+      {
+        "name": "58"
+      },
+      {
+        "name": "59"
+      },
+      {
+        "name": "60"
+      }
+    ],
+    "num_5_60": [
+      {
+        "name": "5",
+        "value": 5
+      },
+      {
+        "name": "6",
+        "value": 6
+      },
+      {
+        "name": "7",
+        "value": 7
+      },
+      {
+        "name": "8",
+        "value": 8
+      },
+      {
+        "name": "9",
+        "value": 9
+      },
+      {
+        "name": "10",
+        "value": 10
+      },
+      {
+        "name": "11",
+        "value": 11
+      },
+      {
+        "name": "12",
+        "value": 12
+      },
+      {
+        "name": "13",
+        "value": 13
+      },
+      {
+        "name": "14",
+        "value": 14
+      },
+      {
+        "name": "15",
+        "value": 15
+      },
+      {
+        "name": "16",
+        "value": 16
+      },
+      {
+        "name": "17",
+        "value": 17
+      },
+      {
+        "name": "18",
+        "value": 18
+      },
+      {
+        "name": "19",
+        "value": 19
+      },
+      {
+        "name": "20",
+        "value": 20
+      },
+      {
+        "name": "21",
+        "value": 21
+      },
+      {
+        "name": "22",
+        "value": 22
+      },
+      {
+        "name": "23",
+        "value": 23
+      },
+      {
+        "name": "24",
+        "value": 24
+      },
+      {
+        "name": "25",
+        "value": 25
+      },
+      {
+        "name": "26",
+        "value": 26
+      },
+      {
+        "name": "27",
+        "value": 27
+      },
+      {
+        "name": "28",
+        "value": 28
+      },
+      {
+        "name": "29",
+        "value": 29
+      },
+      {
+        "name": "30",
+        "value": 30
+      },
+      {
+        "name": "31",
+        "value": 31
+      },
+      {
+        "name": "32",
+        "value": 32
+      },
+      {
+        "name": "33",
+        "value": 33
+      },
+      {
+        "name": "34",
+        "value": 34
+      },
+      {
+        "name": "35",
+        "value": 35
+      },
+      {
+        "name": "36",
+        "value": 36
+      },
+      {
+        "name": "37",
+        "value": 37
+      },
+      {
+        "name": "38",
+        "value": 38
+      },
+      {
+        "name": "39",
+        "value": 39
+      },
+      {
+        "name": "40",
+        "value": 40
+      },
+      {
+        "name": "41",
+        "value": 41
+      },
+      {
+        "name": "42",
+        "value": 42
+      },
+      {
+        "name": "43",
+        "value": 43
+      },
+      {
+        "name": "44",
+        "value": 44
+      },
+      {
+        "name": "45",
+        "value": 45
+      },
+      {
+        "name": "46",
+        "value": 46
+      },
+      {
+        "name": "47",
+        "value": 47
+      },
+      {
+        "name": "48",
+        "value": 48
+      },
+      {
+        "name": "49",
+        "value": 49
+      },
+      {
+        "name": "50",
+        "value": 50
+      },
+      {
+        "name": "51",
+        "value": 51
+      },
+      {
+        "name": "52",
+        "value": 52
+      },
+      {
+        "name": "53",
+        "value": 53
+      },
+      {
+        "name": "54",
+        "value": 54
+      },
+      {
+        "name": "55",
+        "value": 55
+      },
+      {
+        "name": "56",
+        "value": 56
+      },
+      {
+        "name": "57",
+        "value": 57
+      },
+      {
+        "name": "58",
+        "value": 58
+      },
+      {
+        "name": "59",
+        "value": 59
+      },
+      {
+        "name": "60",
+        "value": 60
+      }
+    ],
+    "protocol_standard_option": [
+      {
+        "name": "EIA"
+      },
+      {
+        "name": "EEA"
+      },
+      {
+        "name": "CCIR"
+      },
+      {
+        "name": "ZVEI1"
+      },
+      {
+        "name": "ZVEI2"
+      },
+      {
+        "name": "用户自定义",
+        "localKey": "enums.protocol_standard_option.user_defined"
+      }
+    ],
+    "scan_list_option": [
+      {
+        "name": "无",
+        "value": 255,
+        "localKey": "enums.scan_list_option.none"
+      },
+      {
+        "name": "1",
+        "value": 0
+      },
+      {
+        "name": "2",
+        "value": 1
+      },
+      {
+        "name": "3",
+        "value": 2
+      },
+      {
+        "name": "4",
+        "value": 3
+      },
+      {
+        "name": "5",
+        "value": 4
+      },
+      {
+        "name": "6",
+        "value": 5
+      },
+      {
+        "name": "7",
+        "value": 6
+      },
+      {
+        "name": "8",
+        "value": 7
+      },
+      {
+        "name": "9",
+        "value": 8
+      },
+      {
+        "name": "10",
+        "value": 9
+      },
+      {
+        "name": "11",
+        "value": 10
+      },
+      {
+        "name": "12",
+        "value": 11
+      },
+      {
+        "name": "13",
+        "value": 12
+      },
+      {
+        "name": "14",
+        "value": 13
+      },
+      {
+        "name": "15",
+        "value": 14
+      },
+      {
+        "name": "16",
+        "value": 15
+      },
+      {
+        "name": "17",
+        "value": 16
+      },
+      {
+        "name": "18",
+        "value": 17
+      },
+      {
+        "name": "19",
+        "value": 18
+      },
+      {
+        "name": "20",
+        "value": 19
+      },
+      {
+        "name": "21",
+        "value": 20
+      },
+      {
+        "name": "22",
+        "value": 21
+      },
+      {
+        "name": "23",
+        "value": 22
+      },
+      {
+        "name": "24",
+        "value": 23
+      },
+      {
+        "name": "25",
+        "value": 24
+      },
+      {
+        "name": "26",
+        "value": 25
+      },
+      {
+        "name": "27",
+        "value": 26
+      },
+      {
+        "name": "28",
+        "value": 27
+      },
+      {
+        "name": "29",
+        "value": 28
+      },
+      {
+        "name": "30",
+        "value": 29
+      },
+      {
+        "name": "31",
+        "value": 30
+      },
+      {
+        "name": "32",
+        "value": 31
+      },
+      {
+        "name": "扫描所有MR信道",
+        "value": 32,
+        "localKey": "enums.scan_list_option.scan_all_mr_channels"
+      }
+    ],
+    "current_list_options": [
+      {
+        "name": "无",
+        "value": 65535,
+        "localKey": "enums.current_list_options.none"
+      },
+      {
+        "name": "当前信道",
+        "value": 23130,
+        "localKey": "enums.current_list_options.current_channel"
+      }
+    ],
+    "fm_mode_option": [
+      {
+        "name": "频率模式",
+        "localKey": "enums.fm_mode_option.frequency_mode"
+      },
+      {
+        "name": "信道模式",
+        "localKey": "enums.fm_mode_option.channel_mode"
+      }
+    ],
+    "fm_step_option": [
+      {
+        "name": "50KHz"
+      },
+      {
+        "name": "100KHz"
+      },
+      {
+        "name": "200KHz"
+      }
+    ],
+    "lw_step_option": [
+      {
+        "name": "1KHz"
+      },
+      {
+        "name": "5KHz"
+      },
+      {
+        "name": "10KHz"
+      }
+    ],
+    "lw_bandwidth_option": [
+      {
+        "name": "6KHz"
+      },
+      {
+        "name": "4KHz"
+      },
+      {
+        "name": "3KHz"
+      },
+      {
+        "name": "2KHz"
+      },
+      {
+        "name": "1KHz"
+      },
+      {
+        "name": "1.8KHz"
+      },
+      {
+        "name": "2.5KHz"
+      }
+    ],
+    "lsbUsb_bandwidth_option": [
+      {
+        "name": "1.2KHz"
+      },
+      {
+        "name": "2.2KHz"
+      },
+      {
+        "name": "3KHz"
+      },
+      {
+        "name": "4KHz"
+      },
+      {
+        "name": "0.5KHz"
+      },
+      {
+        "name": "1KHz"
+      }
+    ],
+    "agc_option": [
+      {
+        "name": "打开",
+        "localKey": "enums.agc_option.open"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "16"
+      },
+      {
+        "name": "17"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "19"
+      },
+      {
+        "name": "20"
+      },
+      {
+        "name": "21"
+      },
+      {
+        "name": "22"
+      },
+      {
+        "name": "23"
+      },
+      {
+        "name": "24"
+      },
+      {
+        "name": "25"
+      },
+      {
+        "name": "26"
+      },
+      {
+        "name": "27"
+      },
+      {
+        "name": "28"
+      },
+      {
+        "name": "29"
+      },
+      {
+        "name": "30"
+      },
+      {
+        "name": "31"
+      },
+      {
+        "name": "32"
+      },
+      {
+        "name": "33"
+      },
+      {
+        "name": "34"
+      },
+      {
+        "name": "35"
+      },
+      {
+        "name": "36"
+      },
+      {
+        "name": "37"
+      }
+    ],
+    "num_1_32": [
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "16"
+      },
+      {
+        "name": "17"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "19"
+      },
+      {
+        "name": "20"
+      },
+      {
+        "name": "21"
+      },
+      {
+        "name": "22"
+      },
+      {
+        "name": "23"
+      },
+      {
+        "name": "24"
+      },
+      {
+        "name": "25"
+      },
+      {
+        "name": "26"
+      },
+      {
+        "name": "27"
+      },
+      {
+        "name": "28"
+      },
+      {
+        "name": "29"
+      },
+      {
+        "name": "30"
+      },
+      {
+        "name": "31"
+      },
+      {
+        "name": "32"
+      }
+    ],
+    "num_1_128": [
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "16"
+      },
+      {
+        "name": "17"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "19"
+      },
+      {
+        "name": "20"
+      },
+      {
+        "name": "21"
+      },
+      {
+        "name": "22"
+      },
+      {
+        "name": "23"
+      },
+      {
+        "name": "24"
+      },
+      {
+        "name": "25"
+      },
+      {
+        "name": "26"
+      },
+      {
+        "name": "27"
+      },
+      {
+        "name": "28"
+      },
+      {
+        "name": "29"
+      },
+      {
+        "name": "30"
+      },
+      {
+        "name": "31"
+      },
+      {
+        "name": "32"
+      },
+      {
+        "name": "33"
+      },
+      {
+        "name": "34"
+      },
+      {
+        "name": "35"
+      },
+      {
+        "name": "36"
+      },
+      {
+        "name": "37"
+      },
+      {
+        "name": "38"
+      },
+      {
+        "name": "39"
+      },
+      {
+        "name": "40"
+      },
+      {
+        "name": "41"
+      },
+      {
+        "name": "42"
+      },
+      {
+        "name": "43"
+      },
+      {
+        "name": "44"
+      },
+      {
+        "name": "45"
+      },
+      {
+        "name": "46"
+      },
+      {
+        "name": "47"
+      },
+      {
+        "name": "48"
+      },
+      {
+        "name": "49"
+      },
+      {
+        "name": "50"
+      },
+      {
+        "name": "51"
+      },
+      {
+        "name": "52"
+      },
+      {
+        "name": "53"
+      },
+      {
+        "name": "54"
+      },
+      {
+        "name": "55"
+      },
+      {
+        "name": "56"
+      },
+      {
+        "name": "57"
+      },
+      {
+        "name": "58"
+      },
+      {
+        "name": "59"
+      },
+      {
+        "name": "60"
+      },
+      {
+        "name": "61"
+      },
+      {
+        "name": "62"
+      },
+      {
+        "name": "63"
+      },
+      {
+        "name": "64"
+      },
+      {
+        "name": "65"
+      },
+      {
+        "name": "66"
+      },
+      {
+        "name": "67"
+      },
+      {
+        "name": "68"
+      },
+      {
+        "name": "69"
+      },
+      {
+        "name": "70"
+      },
+      {
+        "name": "71"
+      },
+      {
+        "name": "72"
+      },
+      {
+        "name": "73"
+      },
+      {
+        "name": "74"
+      },
+      {
+        "name": "75"
+      },
+      {
+        "name": "76"
+      },
+      {
+        "name": "77"
+      },
+      {
+        "name": "78"
+      },
+      {
+        "name": "79"
+      },
+      {
+        "name": "80"
+      },
+      {
+        "name": "81"
+      },
+      {
+        "name": "82"
+      },
+      {
+        "name": "83"
+      },
+      {
+        "name": "84"
+      },
+      {
+        "name": "85"
+      },
+      {
+        "name": "86"
+      },
+      {
+        "name": "87"
+      },
+      {
+        "name": "88"
+      },
+      {
+        "name": "89"
+      },
+      {
+        "name": "90"
+      },
+      {
+        "name": "91"
+      },
+      {
+        "name": "92"
+      },
+      {
+        "name": "93"
+      },
+      {
+        "name": "94"
+      },
+      {
+        "name": "95"
+      },
+      {
+        "name": "96"
+      },
+      {
+        "name": "97"
+      },
+      {
+        "name": "98"
+      },
+      {
+        "name": "99"
+      },
+      {
+        "name": "100"
+      },
+      {
+        "name": "101"
+      },
+      {
+        "name": "102"
+      },
+      {
+        "name": "103"
+      },
+      {
+        "name": "104"
+      },
+      {
+        "name": "105"
+      },
+      {
+        "name": "106"
+      },
+      {
+        "name": "107"
+      },
+      {
+        "name": "108"
+      },
+      {
+        "name": "109"
+      },
+      {
+        "name": "110"
+      },
+      {
+        "name": "111"
+      },
+      {
+        "name": "112"
+      },
+      {
+        "name": "113"
+      },
+      {
+        "name": "114"
+      },
+      {
+        "name": "115"
+      },
+      {
+        "name": "116"
+      },
+      {
+        "name": "117"
+      },
+      {
+        "name": "118"
+      },
+      {
+        "name": "119"
+      },
+      {
+        "name": "120"
+      },
+      {
+        "name": "121"
+      },
+      {
+        "name": "122"
+      },
+      {
+        "name": "123"
+      },
+      {
+        "name": "124"
+      },
+      {
+        "name": "125"
+      },
+      {
+        "name": "126"
+      },
+      {
+        "name": "127"
+      },
+      {
+        "name": "128"
+      }
+    ],
+    "frequencyRangeOption": [
+      {
+        "name": "76-88"
+      },
+      {
+        "name": "88-108"
+      }
+    ],
+    "num_1_4": [
+      {
+        "name": "1",
+        "value": 1
+      },
+      {
+        "name": "2",
+        "value": 2
+      },
+      {
+        "name": "3",
+        "value": 3
+      },
+      {
+        "name": "4",
+        "value": 4
+      }
+    ],
+    "lock_frequency_scheme_option": [
+      {
+        "name": "自定义",
+        "localKey": "enums.lock_frequency_scheme_option.custom"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      }
+    ],
+    "radio_module_option": [
+      {
+        "name": "BK1080"
+      },
+      {
+        "name": "Si4732"
+      }
+    ],
+    "channel_reconfiguration_option": [
+      {
+        "name": "正常模式",
+        "localKey": "enums.channel_reconfiguration_option.normal_mode"
+      },
+      {
+        "name": "关闭重配置",
+        "localKey": "enums.channel_reconfiguration_option.disable_reconfiguration"
+      },
+      {
+        "name": "关闭配置和发射",
+        "localKey": "enums.channel_reconfiguration_option.disable_config_and_tx"
+      }
+    ],
+    "signal_decode_response_option": [
+      {
+        "name": "关闭",
+        "localKey": "enums.signal_decode_response_option.close"
+      },
+      {
+        "name": "提醒",
+        "localKey": "enums.signal_decode_response_option.remind"
+      },
+      {
+        "name": "回复",
+        "localKey": "enums.signal_decode_response_option.reply"
+      },
+      {
+        "name": "提醒&回复",
+        "localKey": "enums.signal_decode_response_option.remind_and_reply"
+      }
+    ],
+    "repeater_tail_tone_option": [
+      {
+        "name": "关闭",
+        "value": 0,
+        "localKey": "enums.repeater_tail_tone_option.close"
+      },
+      {
+        "name": "100",
+        "value": 1
+      },
+      {
+        "name": "200",
+        "value": 2
+      },
+      {
+        "name": "300",
+        "value": 3
+      },
+      {
+        "name": "400",
+        "value": 4
+      },
+      {
+        "name": "500",
+        "value": 5
+      },
+      {
+        "name": "600",
+        "value": 6
+      },
+      {
+        "name": "700",
+        "value": 7
+      },
+      {
+        "name": "800",
+        "value": 8
+      },
+      {
+        "name": "900",
+        "value": 9
+      },
+      {
+        "name": "1000",
+        "value": 10
+      }
+    ],
+    "beacon_send_format_option": [
+      {
+        "name": "正常格式",
+        "localKey": "enums.beacon_send_format_option.normal_format"
+      },
+      {
+        "name": "Mic-E格式",
+        "localKey": "enums.beacon_send_format_option.mic_e_format"
+      }
+    ],
+    "language_config_option": [
+      {
+        "name": "中文",
+        "localKey": "enums.language_config_option.chinese"
+      },
+      {
+        "name": "英文",
+        "localKey": "enums.language_config_option.english"
+      }
+    ],
+    "end_talk_option": [
+      {
+        "name": "关闭",
+        "localKey": "enums.end_talk.close"
+      },
+      {
+        "name": "嘀嘟音",
+        "localKey": "enums.end_talk.dido_sound"
+      },
+      {
+        "name": "蛙叫音",
+        "localKey": "enums.end_talk.frog_sound"
+      }
+    ]
+  },
+  "table": {
+    "startup_settings": {
+      "addr": "0x000000",
+      "name": "开机设置",
+      "key": "startup_settings",
+      "localKey": "table.startup_settings_name",
+      "type": "group",
+      "fields": [
+        {
+          "name": "设备名称",
+          "key": "deviceName",
+          "localKey": "table.device_name_name",
+          "length": 16,
+          "addr": "0x14000",
+          "offset": 96,
+          "type": "chinese",
+          "inputType": "input",
+          "maxLength": 12,
+          "defaultValue": "K8",
+          "helperText": "table.max_length_12",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite"
+        },
+        {
+          "name": "开机字符1",
+          "key": "logo1",
+          "localKey": "table.logo1_name",
+          "length": 16,
+          "addr": "0x13000",
+          "offset": 248,
+          "type": "chinese",
+          "inputType": "input",
+          "maxLength": 15,
+          "defaultValue": "welcome",
+          "helperText": "table.max_length_15",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite"
+        },
+        {
+          "name": "开机字符2",
+          "key": "logo2",
+          "localKey": "table.logo2_name",
+          "length": 16,
+          "addr": "0x13000",
+          "offset": 264,
+          "type": "chinese",
+          "inputType": "input",
+          "maxLength": 15,
+          "defaultValue": "K8",
+          "helperText": "table.max_length_15",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite"
+        },
+        {
+          "name": "开机界面选择",
+          "key": "powerOnInterfaceSelect",
+          "localKey": "table.power_on_interface_select_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 23,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "power_on_interface_select"
+        },
+        {
+          "name": "开机密码",
+          "key": "powerOnPassword",
+          "localKey": "table.power_on_password_name",
+          "length": 4,
+          "addr": "0x17000",
+          "offset": 0,
+          "type": "string",
+          "maxLength": 6,
+          "inputType": "input",
+          "helperText": "0-9",
+          "valueReadFormat": "k8PowerOnPasswordRead",
+          "valueWriteFormat": "k8PowerOnPasswordWrite",
+          "rules": [
+            "^[0-9]{0,6}$"
+          ],
+          "secret": true
+        },
+        {
+          "name": "A段显示",
+          "key": "aSegmentDisplay",
+          "length": 2,
+          "addr": "0x15000",
+          "offset": 0,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "a_segment_display_option",
+          "localKey": "table.a_segment_display_name"
+        },
+        {
+          "name": "B段显示",
+          "key": "bSegmentDisplay",
+          "length": 2,
+          "addr": "0x15000",
+          "offset": 2,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "b_segment_display_option",
+          "localKey": "table.b_segment_display_name"
+        },
+        {
+          "name": "BLE设备名称",
+          "key": "bleDeviceName",
+          "length": 16,
+          "addr": "0x13000",
+          "offset": 280,
+          "type": "chinese",
+          "inputType": "input",
+          "maxLength": 15,
+          "defaultValue": "K8002",
+          "rules": [
+            "^[a-zA-Z0-9_]{0,15}$"
+          ],
+          "helperText": "table.max_length_15",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.ble_device_name_name"
+        },
+        {
+          "name": "语言配置",
+          "key": "languageConfig",
+          "addr": "0x13000",
+          "length": 1,
+          "offset": 35,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "language_config_option"
+        }
+      ]
+    },
+    "open_image": {
+      "addr": "0x0000",
+      "name": "开机图片",
+      "key": "open_image",
+      "type": "group",
+      "fields": [
+        {
+          "name": "开机图片",
+          "key": "openImage",
+          "length": 1032,
+          "addr": "0x45000",
+          "offset": 0,
+          "type": "buffer",
+          "defaultValue": 0,
+          "inputType": "custom",
+          "localKey": "table.open_image_name"
+        }
+      ],
+      "localKey": "table.open_image_name"
+    },
+    "keyboard_settings": {
+      "addr": "0x000000",
+      "name": "按键设置",
+      "key": "keyboard_settings",
+      "localKey": "table.keyboard_settings_name",
+      "type": "group",
+      "fields": [
+        {
+          "name": "按键1短按",
+          "key": "key1ShortPress",
+          "localKey": "table.key1_short_press_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 17,
+          "type": "int",
+          "defaultValue": 2,
+          "inputType": "picker",
+          "optionKey": "keyboard_option"
+        },
+        {
+          "name": "按键1长按",
+          "key": "key1LongPress",
+          "localKey": "table.key1_long_press_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 18,
+          "type": "int",
+          "defaultValue": 7,
+          "inputType": "picker",
+          "optionKey": "keyboard_option"
+        },
+        {
+          "name": "按键2短按",
+          "key": "key2ShortPress",
+          "localKey": "table.key2_short_press_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 19,
+          "type": "int",
+          "defaultValue": 6,
+          "inputType": "picker",
+          "optionKey": "keyboard_option"
+        },
+        {
+          "name": "按键2长按",
+          "key": "key2LongPress",
+          "localKey": "table.key2_long_press_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 20,
+          "type": "int",
+          "defaultValue": 5,
+          "inputType": "picker",
+          "optionKey": "keyboard_option"
+        },
+        {
+          "name": "按键3短按",
+          "key": "key3ShortPress",
+          "localKey": "table.key3_short_press_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 46,
+          "type": "int",
+          "defaultValue": 1,
+          "inputType": "picker",
+          "optionKey": "keyboard_option"
+        },
+        {
+          "name": "按键3长按",
+          "key": "key3LongPress",
+          "localKey": "table.key3_long_press_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 47,
+          "type": "int",
+          "defaultValue": 3,
+          "inputType": "picker",
+          "optionKey": "keyboard_option"
+        },
+        {
+          "name": "按键锁",
+          "key": "keyLock",
+          "localKey": "table.key_lock_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 4,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "key_lock_option"
+        },
+        {
+          "name": "自动上锁",
+          "key": "autoLock",
+          "localKey": "table.auto_lock_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 22,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "auto_lock_option"
+        }
+      ]
+    },
+    "noaa": {
+      "addr": "0x000000",
+      "name": "NOAA",
+      "key": "noaa",
+      "type": "group",
+      "fields": [
+        {
+          "name": "静噪",
+          "key": "noiseFloor",
+          "localKey": "table.noise_floor_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 1,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_9"
+        },
+        {
+          "name": "NOAA搜台",
+          "key": "noaaSearch",
+          "localKey": "table.noaa_search_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 3,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "noaa_search_option"
+        }
+      ]
+    },
+    "gen_freq": {
+      "name": "对频设置",
+      "addr": "0x000000",
+      "key": "gen_freq",
+      "localKey": "table.gen_freq_name",
+      "type": "group",
+      "fields": [
+        {
+          "name": "对频超时时长[秒]",
+          "key": "gen_freq_meter_tot",
+          "localKey": "table.gen_freq_meter_tot_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 45,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "gen_freq_meter_tot_option"
+        }
+      ]
+    },
+    "general_settings": {
+      "name": "通用设置",
+      "addr": "0x000000",
+      "key": "general_settings",
+      "localKey": "table.general_settings_name",
+      "type": "group",
+      "fields": [
+        {
+          "name": "发射限时[分钟]",
+          "key": "gen_freq_meter_tot",
+          "localKey": "table.transmit_limit_time_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 2,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "transmit_limit_time_option"
+        },
+        {
+          "name": "界面复位[s]",
+          "key": "brightness",
+          "localKey": "table.brightness_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 41,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_8_200"
+        },
+        {
+          "name": "VOX开关",
+          "key": "voxSwitch",
+          "localKey": "table.vox_switch_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 5,
+          "type": "bool",
+          "defaultValue": false,
+          "inputType": "toggle",
+          "relatedFields": {
+            "false": {
+              "voxLevel": {
+                "editable": false
+              }
+            },
+            "true": {
+              "voxLevel": {
+                "editable": true
+              }
+            }
+          }
+        },
+        {
+          "name": "VOX开关",
+          "key": "voxLevel",
+          "localKey": "table.vox_level_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 6,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_9",
+          "editable": false
+        },
+        {
+          "name": "CW频率偏移",
+          "key": "cwFrequencyOffset",
+          "localKey": "table.cw_frequency_offset_name",
+          "length": 2,
+          "addr": "0x13000",
+          "offset": 50,
+          "type": "int",
+          "defaultValue": 400,
+          "inputType": "input",
+          "helperText": "400-1500HZ",
+          "blurStep": 10,
+          "blurCheck": "[400,1500]",
+          "rules": [
+            "^[0-9]{1,4}$"
+          ]
+        },
+        {
+          "name": "Mic",
+          "key": "mic",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 7,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_4"
+        },
+        {
+          "name": "蓝牙",
+          "localKey": "table.bluetooth_name",
+          "key": "bluetooth",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 28,
+          "type": "bool",
+          "defaultValue": true,
+          "inputType": "toggle"
+        },
+        {
+          "name": "Beep音",
+          "key": "beep",
+          "localKey": "table.beep_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 16,
+          "type": "bool",
+          "defaultValue": true,
+          "inputType": "toggle"
+        },
+        {
+          "name": "时区",
+          "key": "timeZone",
+          "localKey": "table.time_zone_name",
+          "length": 2,
+          "addr": "0x13000",
+          "offset": 30,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "time_zone_option"
+        },
+        {
+          "name": "省电模式",
+          "key": "powerSavingMode",
+          "localKey": "table.power_saving_mode_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 11,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "power_saving_mode_option"
+        },
+        {
+          "name": "GPS",
+          "key": "gps",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 39,
+          "type": "bool",
+          "defaultValue": true,
+          "inputType": "toggle"
+        },
+        {
+          "name": "自动背光模式",
+          "key": "autoBacklightMode",
+          "localKey": "table.auto_backlight_mode_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 13,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "auto_backlight_mode_option"
+        },
+        {
+          "name": "扫描恢复方式",
+          "key": "scanRestoreMode",
+          "localKey": "table.scan_restore_mode_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 21,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "scan_restore_mode_option"
+        },
+        {
+          "name": "屏幕背光收发指示",
+          "key": "screenBacklightIndicator",
+          "localKey": "table.screen_backlight_indicator_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 33,
+          "type": "bool",
+          "defaultValue": true,
+          "inputType": "toggle"
+        },
+        {
+          "name": "报警模式",
+          "key": "alarmMode",
+          "localKey": "table.alarm_mode_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 24,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "alarm_mode_option"
+        },
+        {
+          "name": "摇毙码",
+          "key": "shakeCode",
+          "localKey": "table.shake_code_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 42,
+          "type": "bool",
+          "defaultValue": true,
+          "inputType": "toggle"
+        },
+        {
+          "name": "信令侧音",
+          "key": "signalSideTone",
+          "localKey": "table.signal_side_tone_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 43,
+          "type": "bool",
+          "defaultValue": true,
+          "inputType": "toggle"
+        },
+        {
+          "name": "信令解码响应",
+          "key": "signalDecodeResponse",
+          "localKey": "table.signal_decode_response_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 44,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "signal_decode_response_option"
+        },
+        {
+          "name": "SBar",
+          "key": "sbar",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 40,
+          "type": "bool",
+          "defaultValue": true,
+          "inputType": "toggle"
+        },
+        {
+          "name": "红色背光亮度",
+          "key": "redBacklightBrightness",
+          "localKey": "table.red_backlight_brightness_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 36,
+          "type": "int",
+          "defaultValue": 100,
+          "inputType": "input",
+          "blurCheck": "[0,100]",
+          "rules": [
+            "^[0-9]{1,3}$"
+          ]
+        },
+        {
+          "name": "绿色背光亮度",
+          "key": "greenBacklightBrightness",
+          "localKey": "table.green_backlight_brightness_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 37,
+          "type": "int",
+          "defaultValue": 100,
+          "inputType": "input",
+          "blurCheck": "[0,100]",
+          "rules": [
+            "^[0-9]{1,3}$"
+          ]
+        },
+        {
+          "name": "蓝色背光亮度",
+          "key": "blueBacklightBrightness",
+          "localKey": "table.blue_backlight_brightness_name",
+          "length": 1,
+          "addr": "0x13000",
+          "offset": 38,
+          "type": "int",
+          "defaultValue": 100,
+          "inputType": "input",
+          "blurCheck": "[0,100]",
+          "rules": [
+            "^[0-9]{1,3}$"
+          ]
+        }
+      ]
+    },
+    "channel_settings": {
+      "name": "信道设置",
+      "fields": [
+        {
+          "name": "主信道",
+          "key": "mainChannel",
+          "type": "int",
+          "length": 1,
+          "offset": 0,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "localKey": "table.mainChannel",
+          "addr": "0x13000",
+          "optionKey": "main_channel_option"
+        },
+        {
+          "name": "VFO模式",
+          "key": "vfoMode",
+          "type": "bool",
+          "length": 1,
+          "offset": 8,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.vfoMode",
+          "addr": "0x13000"
+        },
+        {
+          "name": "信道显示模式",
+          "key": "channelShowMode",
+          "type": "int",
+          "length": 1,
+          "offset": 9,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "addr": "0x13000",
+          "optionKey": "channel_show_mode_option",
+          "localKey": "table.channel_show_mode_name"
+        },
+        {
+          "name": "过中继尾音消除",
+          "key": "repeater_tail_tone",
+          "type": "int",
+          "length": 1,
+          "offset": 26,
+          "addr": "0x13000",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "repeater_tail_tone_option",
+          "localKey": "table.repeater_tail_tone"
+        },
+        {
+          "name": "即呼信道",
+          "key": "call_channel",
+          "type": "int",
+          "length": 2,
+          "offset": 14,
+          "defaultValue": 0,
+          "inputType": "singleGroup",
+          "localKey": "table.call_channel",
+          "addr": "0x13000",
+          "valueReadFormat": "plusOne",
+          "valueWriteFormat": "reductionOneNoBuffer",
+          "groupRelatedInfo": {
+            "emptyChannel": "table.empty_none",
+            "from": "channel_list",
+            "title": "table.channel_list_name"
+          }
+        },
+        {
+          "name": "尾音消除",
+          "key": "tail_tone",
+          "type": "bool",
+          "length": 1,
+          "offset": 27,
+          "addr": "0x13000",
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.tail_tone"
+        },
+        {
+          "name": "双守候",
+          "key": "dual_watch",
+          "type": "bool",
+          "length": 1,
+          "offset": 12,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.dual_watch",
+          "addr": "0x13000"
+        },
+        {
+          "name": "通话结束提示音",
+          "key": "end_talk",
+          "type": "int",
+          "addr": "0x13000",
+          "length": 1,
+          "offset": 25,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "end_talk_option",
+          "localKey": "table.end_talk"
+        },
+        {
+          "name": "通话许可提示音",
+          "key": "call_permit_tone",
+          "type": "bool",
+          "addr": "0x13000",
+          "length": 1,
+          "offset": 29,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.enable_talk_tone"
+        }
+      ],
+      "type": "group",
+      "localKey": "table.channel_settings_name",
+      "addr": "0x00000",
+      "key": "channel_settings"
+    },
+    "radio_settings": {
+      "name": "收音机设置",
+      "fields": [
+        {
+          "name": "收音机工作模式",
+          "key": "radio_work_mode",
+          "type": "int",
+          "length": 1,
+          "offset": 32,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "addr": "0x13000",
+          "optionKey": "radio_work_mode_option",
+          "localKey": "table.radio_work_mode_name"
+        }
+      ],
+      "type": "group",
+      "addr": "0x0000",
+      "addAble": true,
+      "deleteAble": true,
+      "readAble": true,
+      "writeAble": true,
+      "key": "radio_settings",
+      "localKey": "table.radio_settings_name"
+    },
+    "vfo_frequency_band_design": {
+      "name": "VFO频段设置",
+      "type": "band",
+      "fields": [],
+      "byteSize": 144,
+      "addr": "0x19010",
+      "addAble": true,
+      "deleteAble": true,
+      "readAble": true,
+      "writeAble": true,
+      "key": "vfo_frequency_band_design",
+      "localKey": "table.vfo_frequency_band_design_name"
+    },
+    "basic_settings": {
+      "name": "基本",
+      "type": "group",
+      "addr": "0x0000",
+      "key": "basic_settings",
+      "fields": [
+        {
+          "name": "信标源",
+          "key": "beacon_source",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 5,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "beacon_source_option",
+          "localKey": "table.beacon_source_name"
+        },
+        {
+          "name": "发射间隔",
+          "key": "transmit_interval",
+          "type": "int",
+          "length": 2,
+          "addr": "0x1e000",
+          "offset": 3,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_60",
+          "localKey": "table.sending_interval_time_name"
+        },
+        {
+          "name": "定时发送",
+          "key": "timing_send",
+          "type": "int",
+          "length": 2,
+          "addr": "0x1e000",
+          "offset": 34,
+          "defaultValue": 0,
+          "inputType": "input",
+          "blurCheck": "[0,7200]",
+          "helperText": "0-7200",
+          "rules": [
+            "^[0-9]{0,4}$"
+          ],
+          "localKey": "table.scheduled_sending_time_name"
+        },
+        {
+          "name": "信标高度",
+          "localKey": "table.beacon_height_name",
+          "key": "beaconHeight",
+          "type": "int",
+          "addr": "0x1e000",
+          "length": 4,
+          "offset": 20,
+          "defaultValue": 600,
+          "inputType": "input",
+          "max": 99999,
+          "helperText": "0-99999"
+        },
+        {
+          "name": "南北纬",
+          "localKey": "table.north_south_latitude_name",
+          "key": "northSouthLatitude",
+          "addr": "0x1e000",
+          "type": "int",
+          "length": 1,
+          "offset": 32,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "northSouthLatitude"
+        },
+        {
+          "name": "东西经",
+          "localKey": "table.east_west_longitude_name",
+          "key": "eastWestLongitude",
+          "addr": "0x1e000",
+          "type": "int",
+          "length": 1,
+          "offset": 33,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "eastWestLongitude"
+        },
+        {
+          "name": "纬度",
+          "localKey": "table.latitude_name",
+          "addr": "0x1e000",
+          "key": "latitude",
+          "type": "int",
+          "length": 4,
+          "offset": 24,
+          "defaultValue": 0,
+          "inputType": "custom"
+        },
+        {
+          "name": "经度",
+          "localKey": "table.longitude_name",
+          "key": "longitude",
+          "addr": "0x1e000",
+          "type": "int",
+          "length": 4,
+          "offset": 28,
+          "defaultValue": 118270000,
+          "inputType": "custom"
+        }
+      ],
+      "localKey": "table.basic_settings_name"
+    },
+    "simulated_settings": {
+      "name": "模拟",
+      "type": "group",
+      "addr": "0x0000",
+      "key": "simulated_settings",
+      "fields": [
+        {
+          "name": "测音",
+          "key": "test_tone",
+          "type": "bool",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 8,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.test_tone_name"
+        },
+        {
+          "name": "ACK ID",
+          "key": "ack_id",
+          "type": "bool",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 4,
+          "defaultValue": false,
+          "inputType": "toggle"
+        },
+        {
+          "name": "自身SSID",
+          "key": "self_ssid",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 14,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_15",
+          "localKey": "table.self_ssid_name"
+        },
+        {
+          "name": "自身呼号",
+          "key": "self_callsign",
+          "type": "chinese",
+          "length": 8,
+          "addr": "0x1e000",
+          "offset": 40,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 6,
+          "helperText": "table.max_length_6",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.self_call_sign_name"
+        },
+        {
+          "name": "目标SSID",
+          "key": "target_ssid",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 15,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_15",
+          "localKey": "table.target_ssid_name"
+        },
+        {
+          "name": "目标呼号",
+          "key": "target_callsign",
+          "type": "chinese",
+          "length": 8,
+          "addr": "0x1e000",
+          "offset": 48,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 6,
+          "helperText": "table.max_length_6",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.target_call_sign_name"
+        },
+        {
+          "name": "图标ID",
+          "key": "icon_id",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 6,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "aprs_symbol",
+          "localKey": "table.icon_id_name"
+        },
+        {
+          "name": "信标发送格式",
+          "key": "beacon_send_format",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 36,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "beacon_send_format_option",
+          "localKey": "table.beacon_send_format_name"
+        },
+        {
+          "name": "消息自动回复",
+          "key": "auto_reply",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 37,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "auto_lock_option",
+          "localKey": "table.auto_reply_name"
+        },
+        {
+          "name": "消息自动回复间隔［s］",
+          "key": "auto_reply_interval",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 38,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_60",
+          "localKey": "table.auto_reply_interval_name"
+        },
+        {
+          "name": "带宽",
+          "key": "bandwidth",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 9,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "bandwidth",
+          "localKey": "table.bandwidth"
+        },
+        {
+          "name": "亚音频类型",
+          "key": "audible_type",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 10,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "audible_type",
+          "relatedFields": {
+            "0": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": false,
+                "value": 0,
+                "optionKey": "empty"
+              }
+            },
+            "1": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 630,
+                "optionKey": "simulated_subAudible"
+              }
+            },
+            "2": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            },
+            "3": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            }
+          },
+          "localKey": "table.subtone_type_name"
+        },
+        {
+          "name": "发送亚音频",
+          "key": "launchSimulatedSubAudibleValue",
+          "type": "int",
+          "length": 4,
+          "offset": 16,
+          "addr": "0x1e000",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "editable": false,
+          "optionKey": "empty",
+          "localKey": "table.launch_simulated_sub_audible_value_name"
+        },
+        {
+          "name": "功率",
+          "localKey": "table.power",
+          "key": "power",
+          "type": "int",
+          "length": 1,
+          "addr": "0x1e000",
+          "offset": 11,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "power_mode_v2"
+        },
+        {
+          "name": "预载波时间",
+          "key": "preCarrierTime",
+          "type": "int",
+          "length": 2,
+          "offset": 12,
+          "defaultValue": 30,
+          "addr": "0x1e000",
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.pre_carrier_time_name"
+        },
+        {
+          "name": "路径",
+          "localKey": "table.aprs_path_name",
+          "key": "APRSPath",
+          "type": "chinese",
+          "length": 56,
+          "addr": "0x1e000",
+          "offset": 56,
+          "maxLength": 48,
+          "inputType": "input",
+          "helperText": "table.max_length_48",
+          "defaultValue": "",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "rules": [
+            "^[^一-龥]*$"
+          ]
+        },
+        {
+          "name": "定位信息备注文本",
+          "localKey": "table.transmit_text_name",
+          "key": "APRSText",
+          "type": "chinese",
+          "length": 56,
+          "addr": "0x1e000",
+          "offset": 112,
+          "maxLength": 30,
+          "inputType": "input",
+          "helperText": "table.max_length_30",
+          "defaultValue": "",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "rules": [
+            "^[^一-龥]*$"
+          ]
+        },
+        {
+          "name": "自动回复信息文本",
+          "localKey": "table.auto_reply_text_name",
+          "key": "autoReplyText",
+          "type": "chinese",
+          "length": 56,
+          "addr": "0x1e000",
+          "offset": 200,
+          "maxLength": 48,
+          "inputType": "input",
+          "helperText": "table.max_length_48",
+          "defaultValue": "",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "rules": [
+            "^[^一-龥]*$"
+          ]
+        }
+      ],
+      "localKey": "table.simulated_settings_name"
+    },
+    "simulated_frequency_settings": {
+      "name": "模拟频率",
+      "addr": "0x0000",
+      "type": "group",
+      "key": "simulated_frequency_settings",
+      "fields": [
+        {
+          "name": "频率1",
+          "key": "frequency1",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 168,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency1_name"
+        },
+        {
+          "name": "频率2",
+          "key": "frequency2",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 172,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency2_name"
+        },
+        {
+          "name": "频率3",
+          "key": "frequency3",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 176,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency3_name"
+        },
+        {
+          "name": "频率4",
+          "key": "frequency4",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 180,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency4_name"
+        },
+        {
+          "name": "频率5",
+          "key": "frequency5",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 184,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency5_name"
+        },
+        {
+          "name": "频率6",
+          "key": "frequency6",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 188,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency6_name"
+        },
+        {
+          "name": "频率7",
+          "key": "frequency7",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 192,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency7_name"
+        },
+        {
+          "name": "频率8",
+          "key": "frequency8",
+          "type": "string",
+          "addr": "0x1e000",
+          "offset": 196,
+          "length": 4,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "blurCheck": "[25,76]|[108,600]",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency8_name"
+        }
+      ],
+      "localKey": "table.simulated_frequency_settings_name"
+    },
+    "filter_setting": {
+      "name": "Filter",
+      "key": "filter_setting",
+      "addr": "0x1e007",
+      "type": "object",
+      "byteSize": 1,
+      "bitSize": 8,
+      "readAble": true,
+      "writeAble": true,
+      "valueReadFormat": "filterSettingRead",
+      "valueWriteFormat": "filterSettingWrite",
+      "fields": [
+        {
+          "name": "Position",
+          "key": "position",
+          "type": "bool",
+          "length": 1,
+          "offset": 7,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.position_switch_name"
+        },
+        {
+          "name": "MIC_E",
+          "key": "mic_e",
+          "type": "bool",
+          "length": 1,
+          "offset": 6,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.mic_e_switch_name"
+        },
+        {
+          "name": "Object",
+          "key": "object",
+          "type": "bool",
+          "length": 1,
+          "offset": 5,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.object_switch_name"
+        },
+        {
+          "name": "Item",
+          "key": "item",
+          "type": "bool",
+          "length": 1,
+          "offset": 4,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.item_switch_name"
+        },
+        {
+          "name": "Message",
+          "key": "message",
+          "type": "bool",
+          "length": 1,
+          "offset": 3,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.message_switch_name"
+        },
+        {
+          "name": "WX",
+          "key": "wx",
+          "type": "bool",
+          "length": 1,
+          "offset": 2,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.wx_switch_name"
+        },
+        {
+          "name": "NMEA",
+          "key": "nmea",
+          "type": "bool",
+          "length": 1,
+          "offset": 1,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.nmea_switch_name"
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "bool",
+          "length": 1,
+          "offset": 0,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.status_switch_name"
+        }
+      ]
+    },
+    "pre_message_settings": {
+      "addr": "0x2E000",
+      "name": "预制短信",
+      "localKey": "table.pre_message_settings_name",
+      "key": "pre_message_settings",
+      "type": "list",
+      "byteSize": 256,
+      "maxCount": 64,
+      "readFilter": true,
+      "listFields": [
+        "{text}"
+      ],
+      "emptyRemoveFields": [
+        "text"
+      ],
+      "fields": [
+        {
+          "name": "index",
+          "key": "autoIndex",
+          "type": "int",
+          "length": 4,
+          "offset": 0,
+          "defaultValue": 0,
+          "hidden": true
+        },
+        {
+          "name": "消息",
+          "localKey": "table.message_name",
+          "key": "text",
+          "type": "chinese",
+          "length": 56,
+          "offset": 24,
+          "defaultValue": "",
+          "inputType": "textarea",
+          "helperText": "table.max_length_48",
+          "maxLength": 48,
+          "rules": [
+            "^[^一-龥]*$"
+          ],
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite"
+        }
+      ]
+    },
+    "vfo": {
+      "addr": "0x10000",
+      "name": "VFO",
+      "key": "vfo",
+      "type": "list",
+      "byteSize": 64,
+      "maxCount": 14,
+      "addAble": false,
+      "deleteAble": false,
+      "readAble": true,
+      "writeAble": true,
+      "clearAll": false,
+      "tableViewConfig": {
+        "namePlace": "staticName",
+        "previewBtnText": "data_list.previous_channel",
+        "nextBtnText": "data_list.next_channel",
+        "showIndexs": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "tipText": "提示:左右滑动查看内容，点击信道进行编辑",
+        "tipTextLocalKey": "tab.channel_tip"
+      },
+      "dataList": [
+        {
+          "index": 0,
+          "staticName": "A-F01",
+          "staticBlurCheck": "[25,76]",
+          "staticHelperText": "25-76MHZ"
+        },
+        {
+          "index": 1,
+          "staticName": "B-F01",
+          "staticBlurCheck": "[25,76]",
+          "staticHelperText": "25-76MHZ"
+        },
+        {
+          "index": 2,
+          "staticName": "A-F02",
+          "staticBlurCheck": "[108,136]",
+          "staticHelperText": "108-136MHZ"
+        },
+        {
+          "index": 3,
+          "staticName": "B-F02",
+          "staticBlurCheck": "[108,136]",
+          "staticHelperText": "108-136MHZ"
+        },
+        {
+          "index": 4,
+          "staticName": "A-F03",
+          "staticBlurCheck": "[136,174]",
+          "staticHelperText": "136-174MHZ"
+        },
+        {
+          "index": 5,
+          "staticName": "B-F03",
+          "staticBlurCheck": "[136,174]",
+          "staticHelperText": "136-174MHZ"
+        },
+        {
+          "index": 6,
+          "staticName": "A-F04",
+          "staticBlurCheck": "[174,350]",
+          "staticHelperText": "174-350MHZ"
+        },
+        {
+          "index": 7,
+          "staticName": "B-F04",
+          "staticBlurCheck": "[174,350]",
+          "staticHelperText": "174-350MHZ"
+        },
+        {
+          "index": 8,
+          "staticName": "A-F05",
+          "staticBlurCheck": "[350,400]",
+          "staticHelperText": "350-400MHZ"
+        },
+        {
+          "index": 9,
+          "staticName": "B-F05",
+          "staticBlurCheck": "[350,400]",
+          "staticHelperText": "350-400MHZ"
+        },
+        {
+          "index": 10,
+          "staticName": "A-F06",
+          "staticBlurCheck": "[400,470]",
+          "staticHelperText": "400-470MHZ"
+        },
+        {
+          "index": 11,
+          "staticName": "B-F06",
+          "staticBlurCheck": "[400,470]",
+          "staticHelperText": "400-470MHZ"
+        },
+        {
+          "index": 12,
+          "staticName": "A-F07",
+          "staticBlurCheck": "[470,600]",
+          "staticHelperText": "470-600MHZ"
+        },
+        {
+          "index": 13,
+          "staticName": "B-F07",
+          "staticBlurCheck": "[470,600]",
+          "staticHelperText": "470-600MHZ"
+        }
+      ],
+      "fields": [
+        {
+          "type": "empty",
+          "name": "信道",
+          "inputType": "custom",
+          "key": "tableIndex",
+          "hidden": true,
+          "tableType": "fixed",
+          "localKey": "table.channel_list_name"
+        },
+        {
+          "name": "名称",
+          "key": "staticName",
+          "isStatic": true,
+          "editable": false,
+          "type": "string",
+          "tableType": "body",
+          "inputType": "input",
+          "localKey": "table.name"
+        },
+        {
+          "name": "接收频率(MHZ)",
+          "key": "receiveFrequency",
+          "offset": 0,
+          "length": 4,
+          "type": "string",
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "tableType": "body",
+          "required": true,
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.rx_frequency"
+        },
+        {
+          "name": "频率差方向",
+          "key": "frequency_difference_direction",
+          "type": "int",
+          "length": 1,
+          "offset": 12,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "frequency_difference_direction_option",
+          "localKey": "table.frequency_direction_name"
+        },
+        {
+          "name": "差频频率(MHZ)",
+          "key": "diffFrequency",
+          "offset": 4,
+          "length": 4,
+          "type": "string",
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "tableType": "body",
+          "keyboardType": "decimal",
+          "blurCheck": "[0,100]",
+          "helperText": "0-100MHZ",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.difference_frequency_name"
+        },
+        {
+          "name": "带宽",
+          "key": "bandwidth",
+          "type": "int",
+          "length": 1,
+          "offset": 13,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "bandwidth",
+          "localKey": "table.bandwidth"
+        },
+        {
+          "name": "功率",
+          "localKey": "table.power",
+          "key": "power",
+          "type": "int",
+          "length": 1,
+          "offset": 16,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "power_mode_v2"
+        },
+        {
+          "name": "繁忙禁发",
+          "key": "busy_disable",
+          "type": "bool",
+          "length": 1,
+          "offset": 17,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.transmit_disable_flag"
+        },
+        {
+          "name": "PTTID",
+          "key": "pttid",
+          "type": "int",
+          "length": 1,
+          "offset": 20,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "pttid_option"
+        },
+        {
+          "name": "Demode",
+          "key": "demode",
+          "type": "int",
+          "length": 1,
+          "offset": 21,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "demode_option"
+        },
+        {
+          "name": "倒频",
+          "key": "reverse_frequency",
+          "type": "bool",
+          "length": 1,
+          "offset": 18,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.reverse_frequency"
+        },
+        {
+          "type": "empty",
+          "length": 1,
+          "offset": 22
+        },
+        {
+          "name": "静躁",
+          "key": "silence_option",
+          "type": "int",
+          "length": 1,
+          "offset": 23,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "num_0_9",
+          "localKey": "table.silence_option_name"
+        },
+        {
+          "name": "步进频率",
+          "key": "step_frequency",
+          "type": "int",
+          "length": 1,
+          "offset": 14,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "step_frequency_option",
+          "localKey": "table.frequency_step_name"
+        },
+        {
+          "name": "信令系统",
+          "key": "signal_system",
+          "type": "int",
+          "length": 1,
+          "offset": 60,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "signal_system_option",
+          "localKey": "table.signal_system_name"
+        },
+        {
+          "name": "接收亚音频类型",
+          "key": "receive_audible_type",
+          "type": "int",
+          "length": 1,
+          "offset": 10,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "audible_type",
+          "tableType": "body",
+          "relatedFields": {
+            "0": {
+              "receive_subAudibleValue": {
+                "editable": false,
+                "value": 0,
+                "optionKey": "empty"
+              }
+            },
+            "1": {
+              "receive_subAudibleValue": {
+                "editable": true,
+                "value": 630,
+                "optionKey": "simulated_subAudible"
+              }
+            },
+            "2": {
+              "receive_subAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            },
+            "3": {
+              "receive_subAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            }
+          },
+          "localKey": "table.receive_simulated_sub_audible_type_name"
+        },
+        {
+          "name": "接收亚音频",
+          "key": "receive_subAudibleValue",
+          "type": "int",
+          "length": 4,
+          "offset": 40,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "editable": false,
+          "tableType": "body",
+          "optionKey": "empty",
+          "localKey": "table.receive_simulated_sub_audible_value_name"
+        },
+        {
+          "name": "发送亚音频类型",
+          "key": "send_audible_type",
+          "type": "int",
+          "length": 1,
+          "offset": 11,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "audible_type",
+          "tableType": "body",
+          "relatedFields": {
+            "0": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": false,
+                "value": 0,
+                "optionKey": "empty"
+              }
+            },
+            "1": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 630,
+                "optionKey": "simulated_subAudible"
+              }
+            },
+            "2": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            },
+            "3": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            }
+          },
+          "localKey": "table.launch_simulated_sub_audible_type_name"
+        },
+        {
+          "name": "发送亚音频",
+          "key": "launchSimulatedSubAudibleValue",
+          "type": "int",
+          "length": 4,
+          "offset": 44,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "editable": false,
+          "tableType": "body",
+          "optionKey": "empty",
+          "localKey": "table.launch_simulated_sub_audible_value_name"
+        },
+        {
+          "name": "加密",
+          "key": "encryption",
+          "type": "int",
+          "length": 1,
+          "offset": 15,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "sencryption_option",
+          "localKey": "table.encryption_method_name"
+        },
+        {
+          "name": "信令解码",
+          "key": "signal_decode",
+          "type": "bool",
+          "length": 1,
+          "offset": 19,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.signal_decode_response_name"
+        },
+        {
+          "name": "APRS 开关",
+          "key": "aprs_switch",
+          "type": "bool",
+          "length": 1,
+          "offset": 61,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.aprs_switch_name"
+        },
+        {
+          "name": "APRS PTT控制",
+          "key": "aprs_ptt_control",
+          "type": "int",
+          "length": 1,
+          "offset": 8,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "aprs_ptt_control_option",
+          "localKey": "table.ptt_upload_name"
+        },
+        {
+          "name": "APRS 发射信道",
+          "key": "aprs_tran_channel",
+          "type": "int",
+          "length": 1,
+          "offset": 9,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "aprs_tran_channel_option",
+          "localKey": "table.aprs_work_upload_channel_name"
+        },
+        {
+          "type": "empty",
+          "length": 4,
+          "offset": 56
+        },
+        {
+          "type": "empty",
+          "length": 2,
+          "offset": 62
+        },
+        {
+          "type": "empty",
+          "length": 16,
+          "offset": 24
+        },
+        {
+          "name": "搜索频率起始位置(MHZ)",
+          "key": "search_frequency_start",
+          "offset": 48,
+          "length": 4,
+          "type": "string",
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "tableType": "body",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.scan_starting_frequency_name"
+        },
+        {
+          "name": "搜索频率起始结束(MHZ)",
+          "key": "search_frequency_end",
+          "offset": 52,
+          "length": 4,
+          "type": "string",
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "keyboardType": "decimal",
+          "tableType": "body",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.scan_end_frequency_name"
+        }
+      ]
+    },
+    "tone": {
+      "name": "5tone",
+      "key": "tone5",
+      "addr": "0x000",
+      "type": "group",
+      "fields": [
+        {
+          "name": "本机ID",
+          "key": "localId",
+          "addr": "0x13000",
+          "length": 8,
+          "offset": 128,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 3,
+          "rules": [
+            "^[0-9]{0,3}$"
+          ],
+          "helperText": "0-999",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite8",
+          "localKey": "table.local_machine_id_name"
+        },
+        {
+          "name": "摇毙码",
+          "key": "shakeCode",
+          "addr": "0x14000",
+          "length": 8,
+          "offset": 56,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 5,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDEabcde]{0,5}$"
+          ],
+          "helperText": "table.max_length_5",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.shake_code_name"
+        },
+        {
+          "name": "唤醒码",
+          "key": "wakeupCode",
+          "addr": "0x14000",
+          "length": 8,
+          "offset": 72,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 5,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDEabcde]{0,5}$"
+          ],
+          "helperText": "table.max_length_5",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.activation_code_name"
+        },
+        {
+          "name": "重复音",
+          "key": "repeatBeat",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 80,
+          "type": "string",
+          "defaultValue": "A",
+          "inputType": "picker",
+          "optionKey": "5tone_group_code_option",
+          "localKey": "table.repeat_beat_name"
+        },
+        {
+          "name": "组呼码",
+          "key": "groupCode",
+          "addr": "0x13000",
+          "offset": 98,
+          "length": 2,
+          "type": "string",
+          "defaultValue": "A",
+          "inputType": "picker",
+          "optionKey": "5tone_group_code_option",
+          "localKey": "table.group_call_code_name"
+        },
+        {
+          "name": "自动复位时间[s]",
+          "key": "autoResetTime",
+          "addr": "0x13000",
+          "offset": 101,
+          "length": 1,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_0_60",
+          "localKey": "table.reset_time_name"
+        },
+        {
+          "name": "上线码",
+          "key": "onLineCode",
+          "addr": "0x13000",
+          "length": 16,
+          "offset": 152,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 14,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDEabcde]{0,14}$"
+          ],
+          "helperText": "table.max_length_14",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.online_code_name"
+        },
+        {
+          "name": "下线码",
+          "key": "offlineCode",
+          "addr": "0x13000",
+          "length": 16,
+          "offset": 184,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 14,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDEabcde]{0,14}$"
+          ],
+          "helperText": "table.max_length_14",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.offline_code_name"
+        },
+        {
+          "name": "预载波[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 106,
+          "key": "preCarrierTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.carrier_time_name"
+        },
+        {
+          "name": "首码持续时间[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 110,
+          "key": "firstCarrierTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.initial_code_time_name"
+        },
+        {
+          "name": "单码连续时间[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 114,
+          "key": "singleCarrierTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.single_code_time_name"
+        },
+        {
+          "name": "单码间隔时间[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 118,
+          "key": "singleCarrierIntervalTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[0,1000]",
+          "helperText": "0-1000ms",
+          "localKey": "table.code_interval_time_name"
+        },
+        {
+          "name": "协议标准",
+          "key": "protocolStandard",
+          "addr": "0x13000",
+          "length": 1,
+          "offset": 82,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "protocol_standard_option",
+          "localKey": "table.protocol_standard_name"
+        },
+        {
+          "name": "用户自定义1",
+          "key": "user_define_1",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 216,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "helperText": "350-3500Hz",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "localKey": "table.user_define_1_name"
+        },
+        {
+          "name": "用户自定义2",
+          "key": "user_define_2",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 218,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "helperText": "350-3500Hz",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "localKey": "table.user_define_2_name"
+        },
+        {
+          "name": "用户自定义3",
+          "key": "user_define_3",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 220,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_3_name"
+        },
+        {
+          "name": "用户自定义4",
+          "key": "user_define_4",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 222,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_4_name"
+        },
+        {
+          "name": "用户自定义5",
+          "key": "user_define_5",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 224,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_5_name"
+        },
+        {
+          "name": "用户自定义6",
+          "key": "user_define_6",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 226,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_6_name"
+        },
+        {
+          "name": "用户自定义7",
+          "key": "user_define_7",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 228,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_7_name"
+        },
+        {
+          "name": "用户自定义8",
+          "key": "user_define_8",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 230,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_8_name"
+        },
+        {
+          "name": "用户自定义9",
+          "key": "user_define_9",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 232,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_9_name"
+        },
+        {
+          "name": "用户自定义A",
+          "key": "user_define_a",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 234,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_a_name"
+        },
+        {
+          "name": "用户自定义B",
+          "key": "user_define_b",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 236,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_b_name"
+        },
+        {
+          "name": "用户自定义C",
+          "key": "user_define_c",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 238,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_c_name"
+        },
+        {
+          "name": "用户自定义D",
+          "key": "user_define_d",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 240,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_d_name"
+        },
+        {
+          "name": "用户自定义E",
+          "key": "user_define_e",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 242,
+          "type": "int",
+          "defaultValue": 350,
+          "inputType": "input",
+          "blurCheck": "[350,3500]",
+          "decimalPlaces": 0,
+          "helperText": "350-3500Hz",
+          "localKey": "table.user_define_e_name"
+        }
+      ]
+    },
+    "toenLinkman": {
+      "name": "5tone 联系人",
+      "key": "toenLinkman",
+      "addr": "0x1a800",
+      "byteSize": 24,
+      "maxCount": 16,
+      "type": "list",
+      "listFields": [
+        "联系人： {name}",
+        "ID码：{idCode}"
+      ],
+      "addAble": false,
+      "readAble": true,
+      "writeAble": true,
+      "deleteAble": false,
+      "tableViewConfig": {
+        "namePlace": "",
+        "tipText": "提示:左右滑动查看内容，点击序列号进行编辑",
+        "tipTextLocalKey": "tab.number_tip"
+      },
+      "emptyRemoveFields": [
+        "idCode"
+      ],
+      "fields": [
+        {
+          "name": "序列号",
+          "type": "empty",
+          "inputType": "custom",
+          "key": "tableIndex",
+          "hidden": true,
+          "tableType": "fixed",
+          "localKey": "table.serial_number_name"
+        },
+        {
+          "name": "联系人",
+          "key": "name",
+          "type": "chinese",
+          "length": 16,
+          "offset": 0,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 8,
+          "helperText": "table.max_length_8",
+          "tableType": "body",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.simulated_contact_name"
+        },
+        {
+          "name": "ID码",
+          "key": "idCode",
+          "type": "chinese",
+          "length": 8,
+          "offset": 16,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 3,
+          "helperText": "0-9、A、B、C、D、E",
+          "tableType": "body",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDabcd*#]{0,3}$"
+          ],
+          "localKey": "table.id_code_name"
+        }
+      ],
+      "localKey": "table.tone_linkman_name"
+    },
+    "dtmf": {
+      "name": "DTMF",
+      "key": "dtmf",
+      "addr": "0x000",
+      "type": "group",
+      "fields": [
+        {
+          "name": "本机ID",
+          "key": "localId",
+          "addr": "0x13000",
+          "length": 8,
+          "offset": 120,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 3,
+          "rules": [
+            "^[0-9]{0,3}$"
+          ],
+          "helperText": "0-999",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite8",
+          "localKey": "table.local_machine_id_name"
+        },
+        {
+          "name": "摇毙码",
+          "key": "shakeCode",
+          "addr": "0x14000",
+          "length": 8,
+          "offset": 48,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 5,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDabcd*#]{0,5}$"
+          ],
+          "helperText": "table.max_length_5",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.shake_code_name"
+        },
+        {
+          "name": "唤醒码",
+          "key": "wakeupCode",
+          "addr": "0x14000",
+          "length": 8,
+          "offset": 64,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 5,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDabcd*#]{0,5}$"
+          ],
+          "helperText": "table.max_length_5",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.activation_code_name"
+        },
+        {
+          "name": "分隔符号",
+          "key": "separator",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 64,
+          "type": "string",
+          "defaultValue": "A",
+          "inputType": "picker",
+          "optionKey": "dtmf_separator_option",
+          "localKey": "table.separator_name"
+        },
+        {
+          "name": "组呼码",
+          "key": "groupCode",
+          "addr": "0x13000",
+          "offset": 96,
+          "length": 2,
+          "type": "string",
+          "defaultValue": "A",
+          "inputType": "picker",
+          "optionKey": "group_code_option",
+          "localKey": "table.group_call_code_name"
+        },
+        {
+          "name": "自动复位时间[s]",
+          "key": "autoResetTime",
+          "addr": "0x13000",
+          "offset": 100,
+          "length": 1,
+          "type": "int",
+          "defaultValue": 5,
+          "inputType": "picker",
+          "optionKey": "num_5_60",
+          "localKey": "table.reset_time_name"
+        },
+        {
+          "name": "上线码",
+          "key": "onLineCode",
+          "addr": "0x13000",
+          "length": 16,
+          "offset": 136,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 14,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDabcd*#]{0,14}$"
+          ],
+          "helperText": "table.max_length_14",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.online_code_name"
+        },
+        {
+          "name": "下线码",
+          "key": "offlineCode",
+          "addr": "0x13000",
+          "length": 16,
+          "offset": 168,
+          "type": "string",
+          "inputType": "input",
+          "maxLength": 14,
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDabcd*#]{0,14}$"
+          ],
+          "helperText": "table.max_length_14",
+          "valueReadFormat": "asciiValueRead",
+          "valueWriteFormat": "asciiValueWrite16",
+          "localKey": "table.offline_code_name"
+        },
+        {
+          "name": "预载波[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 104,
+          "key": "preCarrierTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.carrier_time_name"
+        },
+        {
+          "name": "首码持续时间[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 108,
+          "key": "firstCarrierTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.initial_code_time_name"
+        },
+        {
+          "name": "单码连续时间[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 112,
+          "key": "singleCarrierTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.single_code_time_name"
+        },
+        {
+          "name": "单码间隔时间[ms]",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 116,
+          "key": "singleCarrierIntervalTime",
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.code_interval_time_name"
+        },
+        {
+          "name": "*#持续时间",
+          "key": "stayTime",
+          "addr": "0x13000",
+          "length": 2,
+          "offset": 66,
+          "type": "int",
+          "defaultValue": 30,
+          "inputType": "input",
+          "blurCheck": "[30,1000]",
+          "helperText": "30-1000ms",
+          "localKey": "table.stayTime_name"
+        }
+      ]
+    },
+    "dtmfLinkman": {
+      "name": "DTMF 联系人",
+      "key": "dtmfLinkman",
+      "addr": "0x1a000",
+      "byteSize": 24,
+      "maxCount": 16,
+      "type": "list",
+      "addAble": false,
+      "readAble": true,
+      "writeAble": true,
+      "deleteAble": false,
+      "listFields": [
+        "联系人： {name}",
+        "ID码：{idCode}"
+      ],
+      "tableViewConfig": {
+        "namePlace": "",
+        "tipText": "提示:左右滑动查看内容，点击序列号进行编辑",
+        "tipTextLocalKey": "tab.number_tip"
+      },
+      "emptyRemoveFields": [
+        "idCode"
+      ],
+      "fields": [
+        {
+          "type": "empty",
+          "name": "序列号",
+          "inputType": "custom",
+          "key": "tableIndex",
+          "hidden": true,
+          "tableType": "fixed",
+          "localKey": "table.serial_number_name"
+        },
+        {
+          "name": "联系人",
+          "key": "name",
+          "type": "chinese",
+          "length": 16,
+          "offset": 0,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 8,
+          "helperText": "table.max_length_8",
+          "tableType": "body",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.simulated_contact_name"
+        },
+        {
+          "name": "ID码",
+          "key": "idCode",
+          "type": "chinese",
+          "length": 8,
+          "offset": 16,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 3,
+          "helperText": "0-9、A、B、C、D、E",
+          "tableType": "body",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "rules": [
+            "uppercase",
+            "^[0-9ABCDabcd*#]{0,3}$"
+          ],
+          "localKey": "table.id_code_name"
+        }
+      ],
+      "localKey": "table.dtmf_linkman_name"
+    },
+    "bandGroups": {
+      "name": "频段组",
+      "type": "list",
+      "listFields": [
+        "频段组 {relativeIndex}",
+        "{name}"
+      ],
+      "hiddenBy": "isEngineeringMode",
+      "fields": [
+        {
+          "name": "使能",
+          "key": "use",
+          "type": "bool",
+          "length": 4,
+          "offset": 0,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "valueReadFormat": "bandGroupUseRead",
+          "valueWriteFormat": "bandGroupUseWrite",
+          "localKey": "table.use_name"
+        },
+        {
+          "name": "名称",
+          "key": "name",
+          "type": "chinese",
+          "length": 8,
+          "offset": 8,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 8,
+          "helperText": "table.max_length_8",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.name"
+        },
+        {
+          "name": "频段设置",
+          "key": "band_settings",
+          "type": "buffer",
+          "length": 144,
+          "offset": 16,
+          "inputType": "band",
+          "valueReadFormat": "bandSettingsGroupUseRead",
+          "localKey": "table.band_setting_name"
+        }
+      ],
+      "dataList": [
+        {
+          "relativeIndex": 1,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        },
+        {
+          "relativeIndex": 2,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        },
+        {
+          "relativeIndex": 3,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        },
+        {
+          "relativeIndex": 4,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        },
+        {
+          "relativeIndex": 5,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        },
+        {
+          "relativeIndex": 6,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        },
+        {
+          "relativeIndex": 7,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        },
+        {
+          "relativeIndex": 8,
+          "use": false,
+          "name": "",
+          "band_settings": []
+        }
+      ],
+      "byteSize": 272,
+      "addr": "0x1c000",
+      "addAble": false,
+      "readAble": true,
+      "writeAble": true,
+      "deleteAble": false,
+      "maxCount": 8,
+      "key": "bandGroups",
+      "localKey": "table.band_groups_name"
+    },
+    "channel_list": {
+      "name": "信道列表",
+      "key": "channelList",
+      "type": "list",
+      "listFields": [
+        "{name}"
+      ],
+      "byteSize": 64,
+      "addr": "0x0000",
+      "maxCount": 999,
+      "emptyRemoveFields": [
+        "receiveFrequency"
+      ],
+      "addAble": true,
+      "readAble": true,
+      "writeAble": true,
+      "deleteAble": false,
+      "flag": {
+        "addr": "0x11000",
+        "length": 999,
+        "offset": 0,
+        "flagRead": "k8FlagRead",
+        "flagWrite": "k8FlagWrite"
+      },
+      "tableViewConfig": {
+        "namePlace": "CH",
+        "tipText": "提示:左右滑动查看内容，点击信道号进行编辑",
+        "tipTextLocalKey": "tab.channel_tip",
+        "valueFormater": {
+          "transmitFrequency": "channelItemTransmitFrequencyFormatter"
+        },
+        "previewBtnText": "data_list.previous_channel",
+        "nextBtnText": "data_list.next_channel"
+      },
+      "fields": [
+        {
+          "name": "信号",
+          "key": "tableIndex",
+          "type": "empty",
+          "inputType": "custom",
+          "hidden": true,
+          "tableType": "fixed",
+          "localKey": "table.signal_name"
+        },
+        {
+          "name": "信道名称",
+          "key": "name",
+          "type": "chinese",
+          "length": 16,
+          "offset": 24,
+          "defaultValue": "",
+          "inputType": "input",
+          "maxLength": 10,
+          "tableType": "body",
+          "namePlace": "CH",
+          "helperText": "table.max_length_10",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.channel_name_name"
+        },
+        {
+          "type": "empty",
+          "inputType": "custom",
+          "key": "receiveFrequencyCustom",
+          "dataMap": {
+            "receiveFrequency": "receiveFrequency",
+            "diffTransmitFrequency": "diffTransmitFrequency",
+            "frequency_difference_direction": "frequency_difference_direction"
+          }
+        },
+        {
+          "name": "接收频率",
+          "key": "receiveFrequency",
+          "type": "string",
+          "length": 4,
+          "offset": 0,
+          "defaultValue": "",
+          "inputType": "input",
+          "blurCheck": "[50,76]|[108,600]",
+          "helperText": "50-76,108-600",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "hidden": true,
+          "tableType": "body",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.rx_frequency"
+        },
+        {
+          "name": "发射频率",
+          "key": "transmitFrequency",
+          "type": "empty",
+          "inputType": "custom",
+          "hidden": true,
+          "tableType": "body",
+          "localKey": "table.tx_frequency"
+        },
+        {
+          "name": "收发频率差",
+          "key": "diffTransmitFrequency",
+          "type": "string",
+          "length": 4,
+          "offset": 4,
+          "defaultValue": "",
+          "hidden": true,
+          "inputType": "input",
+          "valueReadFormat": "k8FrequencyRead",
+          "valueWriteFormat": "k8FrequencyWrite",
+          "inputFormatters": [
+            {
+              "name": "NumberTextInputFormatter",
+              "decimalPlaces": 5,
+              "allowDecimal": true
+            }
+          ],
+          "localKey": "table.frequency_difference_name"
+        },
+        {
+          "name": "频率差方向",
+          "key": "frequency_difference_direction",
+          "type": "int",
+          "length": 1,
+          "offset": 12,
+          "hidden": true,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "frequency_difference_direction_option",
+          "localKey": "table.frequency_direction_name"
+        },
+        {
+          "name": "带宽",
+          "key": "bandwidth",
+          "type": "int",
+          "length": 1,
+          "offset": 13,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "bandwidth",
+          "localKey": "table.bandwidth"
+        },
+        {
+          "name": "功率",
+          "localKey": "table.power",
+          "key": "power",
+          "type": "int",
+          "length": 1,
+          "offset": 16,
+          "defaultValue": 1,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "power_mode_v2"
+        },
+        {
+          "name": "扫描列表",
+          "key": "scanList",
+          "type": "int",
+          "length": 1,
+          "offset": 22,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "scan_list_option",
+          "localKey": "table.scan_list_name"
+        },
+        {
+          "name": "繁忙禁发",
+          "key": "busy_disable",
+          "type": "bool",
+          "length": 1,
+          "offset": 17,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.transmit_disable_flag"
+        },
+        {
+          "name": "Demode",
+          "key": "demode",
+          "type": "int",
+          "length": 1,
+          "offset": 21,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "demode_option"
+        },
+        {
+          "name": "倒频",
+          "key": "reverse_frequency",
+          "type": "bool",
+          "length": 1,
+          "offset": 18,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.reverse_frequency"
+        },
+        {
+          "name": "静噪",
+          "key": "noiseFloor",
+          "localKey": "table.noise_floor_name",
+          "length": 1,
+          "offset": 23,
+          "type": "int",
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "num_0_9"
+        },
+        {
+          "name": "APRS接收",
+          "key": "aprs_switch",
+          "type": "bool",
+          "length": 1,
+          "offset": 61,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.aprs_receiver_switch_name"
+        },
+        {
+          "name": "APRS PTT控制",
+          "key": "aprs_ptt_control",
+          "type": "int",
+          "length": 1,
+          "offset": 8,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "aprs_ptt_control_option",
+          "localKey": "table.ptt_upload_name"
+        },
+        {
+          "name": "APRS 发射信道",
+          "key": "aprs_tran_channel",
+          "type": "int",
+          "length": 1,
+          "offset": 9,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "aprs_tran_channel_option",
+          "localKey": "table.aprs_work_upload_channel_name"
+        },
+        {
+          "name": "接收亚音频类型",
+          "key": "receive_audible_type",
+          "type": "int",
+          "length": 1,
+          "offset": 10,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "audible_type",
+          "tableType": "body",
+          "relatedFields": {
+            "0": {
+              "receive_subAudibleValue": {
+                "editable": false,
+                "value": 0,
+                "optionKey": "empty"
+              }
+            },
+            "1": {
+              "receive_subAudibleValue": {
+                "editable": true,
+                "value": 630,
+                "optionKey": "simulated_subAudible"
+              }
+            },
+            "2": {
+              "receive_subAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            },
+            "3": {
+              "receive_subAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            }
+          },
+          "localKey": "table.receive_simulated_sub_audible_type_name"
+        },
+        {
+          "name": "接收亚音频",
+          "key": "receive_subAudibleValue",
+          "type": "int",
+          "length": 4,
+          "offset": 40,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "editable": false,
+          "tableType": "body",
+          "optionKey": "empty",
+          "localKey": "table.receive_simulated_sub_audible_value_name"
+        },
+        {
+          "name": "发送亚音频类型",
+          "key": "send_audible_type",
+          "type": "int",
+          "length": 1,
+          "offset": 11,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "audible_type",
+          "tableType": "body",
+          "relatedFields": {
+            "0": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": false,
+                "value": 0,
+                "optionKey": "empty"
+              }
+            },
+            "1": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 630,
+                "optionKey": "simulated_subAudible"
+              }
+            },
+            "2": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            },
+            "3": {
+              "launchSimulatedSubAudibleValue": {
+                "editable": true,
+                "value": 15,
+                "optionKey": "digital_subAudible"
+              }
+            }
+          },
+          "localKey": "table.launch_simulated_sub_audible_type_name"
+        },
+        {
+          "name": "发送亚音频",
+          "key": "launchSimulatedSubAudibleValue",
+          "type": "int",
+          "length": 4,
+          "offset": 44,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "editable": false,
+          "tableType": "body",
+          "optionKey": "empty",
+          "localKey": "table.launch_simulated_sub_audible_value_name"
+        },
+        {
+          "name": "加密",
+          "key": "encryption",
+          "type": "int",
+          "length": 1,
+          "offset": 15,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "sencryption_option",
+          "localKey": "table.encryption_method_name"
+        },
+        {
+          "name": "信令系统",
+          "key": "signal_system",
+          "type": "int",
+          "length": 1,
+          "offset": 60,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "signal_system_option",
+          "localKey": "table.signal_system_name"
+        },
+        {
+          "name": "信令解码",
+          "key": "signal_decode",
+          "type": "bool",
+          "length": 1,
+          "offset": 19,
+          "defaultValue": false,
+          "tableType": "body",
+          "inputType": "toggle",
+          "localKey": "table.signal_decode_response_name"
+        },
+        {
+          "name": "PTTID",
+          "key": "pttid",
+          "type": "int",
+          "length": 1,
+          "offset": 20,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "pttid_option"
+        },
+        {
+          "type": "empty",
+          "length": 12,
+          "offset": 48
+        },
+        {
+          "type": "empty",
+          "length": 2,
+          "offset": 62
+        }
+      ],
+      "localKey": "table.channel_list_table_name"
+    },
+    "scanning_list": {
+      "name": "扫描列表",
+      "key": "scanningList",
+      "type": "list",
+      "listFields": [
+        "序号：{relativeIndex}",
+        "名称：{name}"
+      ],
+      "byteSize": 128,
+      "addr": "0x16000",
+      "maxCount": 32,
+      "addAble": false,
+      "readAble": true,
+      "writeAble": true,
+      "deleteAble": false,
+      "tableViewConfig": {
+        "namePlace": "",
+        "tipText": "提示:左右滑动查看内容，点击序列号进行编辑",
+        "tipTextLocalKey": "tab.number_tip"
+      },
+      "emptyRemoveFields": [
+        "scanChannelGroup"
+      ],
+      "fields": [
+        {
+          "name": "序列号",
+          "key": "tableIndex",
+          "type": "empty",
+          "inputType": "custom",
+          "hidden": true,
+          "tableType": "fixed",
+          "localKey": "table.serial_number_name"
+        },
+        {
+          "name": "名称",
+          "key": "name",
+          "type": "chinese",
+          "length": 16,
+          "offset": 0,
+          "namePlace": "List",
+          "defaultValue": "",
+          "inputType": "input",
+          "tableType": "body",
+          "valueReadFormat": "k8Gb2312NameRead",
+          "valueWriteFormat": "k8Gb2312NameWrite",
+          "localKey": "table.name"
+        },
+        {
+          "name": "扫描信道组",
+          "key": "scanChannelGroup",
+          "type": "list",
+          "length": 96,
+          "offset": 24,
+          "byteSize": 2,
+          "maxCount": 48,
+          "inputType": "group",
+          "defaultValue": [],
+          "valueReadFormat": "k8ScanChannelGroupRead",
+          "valueWriteFormat": "k8ScanChannelGroupWrite",
+          "groupRelatedInfo": {
+            "emptyChannel": "enums.current_channel",
+            "from": "channel_list",
+            "title": "table.channel_list_name",
+            "btnText": "table.add_group_member",
+            "countFieldKey": "count"
+          },
+          "relatedFields": {
+            "*": {
+              "priorityChannel1": {
+                "bindChannelOptions": "current_and_list"
+              },
+              "priorityChannel2": {
+                "bindChannelOptions": "current_and_list"
+              }
+            }
+          },
+          "localKey": "table.scan_channel_group_name"
+        },
+        {
+          "name": "优先信道1",
+          "key": "priorityChannel1",
+          "type": "int",
+          "length": 2,
+          "offset": 16,
+          "defaultValue": 255,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "current_list_options",
+          "localKey": "table.priority_channel_1_name"
+        },
+        {
+          "name": "优先信道2",
+          "key": "priorityChannel2",
+          "type": "int",
+          "length": 2,
+          "offset": 18,
+          "defaultValue": 255,
+          "inputType": "picker",
+          "tableType": "body",
+          "optionKey": "current_list_options",
+          "localKey": "table.priority_channel_2_name"
+        }
+      ],
+      "localKey": "table.scanning_list_name"
+    },
+    "FM_settings": {
+      "name": "FM",
+      "key": "fmList",
+      "addr": "0x0000",
+      "type": "group",
+      "fields": [
+        {
+          "name": "模式",
+          "key": "mode",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 256,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "fm_mode_option",
+          "localKey": "table.working_mode_name"
+        },
+        {
+          "name": "步进",
+          "key": "amStep",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 259,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "fm_step_option",
+          "localKey": "table.stepping"
+        },
+        {
+          "name": "信道",
+          "key": "channel",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 257,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_1_32",
+          "localKey": "table.channel_list_name"
+        },
+        {
+          "name": "AGC",
+          "key": "agc",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 258,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "agc_option"
+        },
+        {
+          "name": "信道频率设置",
+          "key": "fmFrequencyGroups",
+          "addr": "0x12000",
+          "type": "buffer",
+          "length": 264,
+          "offset": 264,
+          "inputType": "custom",
+          "localKey": "table.frequency_radio_hz"
+        }
+      ]
+    },
+    "LW_settings": {
+      "name": "LW",
+      "key": "lwList",
+      "addr": "0x0000",
+      "type": "group",
+      "fields": [
+        {
+          "name": "模式",
+          "key": "mode",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 768,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "fm_mode_option",
+          "localKey": "table.working_mode_name"
+        },
+        {
+          "name": "AM步进",
+          "key": "amStep",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 772,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_step_option",
+          "localKey": "table.am_step_name"
+        },
+        {
+          "name": "LSB-USB步进",
+          "key": "lsbUsbStep",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 773,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_step_option",
+          "localKey": "table.lsb_usb_step_name"
+        },
+        {
+          "name": "AM带宽",
+          "key": "amBandwidth",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 774,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_bandwidth_option",
+          "localKey": "table.am_bandwidth_name"
+        },
+        {
+          "name": "LSB-USB带宽",
+          "key": "lsbUsbBandwidth",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 775,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lsbUsb_bandwidth_option",
+          "localKey": "table.lsb_usb_bandwidth_name"
+        },
+        {
+          "name": "信道",
+          "key": "channel",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 769,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_1_32",
+          "localKey": "table.channel_list_name"
+        },
+        {
+          "name": "AGC",
+          "key": "agc",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 770,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "agc_option"
+        },
+        {
+          "name": "信道频率设置",
+          "key": "lwFrequencyGroups",
+          "addr": "0x12000",
+          "type": "buffer",
+          "length": 264,
+          "offset": 776,
+          "inputType": "custom",
+          "localKey": "table.frequency_radio_hz"
+        }
+      ]
+    },
+    "MW_settings": {
+      "name": "MW",
+      "key": "mwList",
+      "addr": "0x0000",
+      "type": "group",
+      "fields": [
+        {
+          "name": "模式",
+          "key": "mode",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1280,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "fm_mode_option",
+          "localKey": "table.working_mode_name"
+        },
+        {
+          "name": "AM步进",
+          "key": "amStep",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1284,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_step_option",
+          "localKey": "table.am_step_name"
+        },
+        {
+          "name": "LSB-USB步进",
+          "key": "lsbUsbStep",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1285,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_step_option",
+          "localKey": "table.lsb_usb_step_name"
+        },
+        {
+          "name": "AM带宽",
+          "key": "amBandwidth",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1286,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_bandwidth_option",
+          "localKey": "table.am_bandwidth_name"
+        },
+        {
+          "name": "LSB-USB带宽",
+          "key": "lsbUsbBandwidth",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1287,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lsbUsb_bandwidth_option",
+          "localKey": "table.lsb_usb_bandwidth_name"
+        },
+        {
+          "name": "信道",
+          "key": "channel",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1281,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_1_32",
+          "localKey": "table.channel_list_name"
+        },
+        {
+          "name": "AGC",
+          "key": "agc",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1282,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "agc_option"
+        },
+        {
+          "name": "信道频率设置",
+          "key": "mwFrequencyGroups",
+          "addr": "0x12000",
+          "type": "buffer",
+          "length": 264,
+          "offset": 1288,
+          "inputType": "custom",
+          "localKey": "table.frequency_radio_hz"
+        }
+      ]
+    },
+    "SW_settings": {
+      "name": "SW",
+      "key": "swList",
+      "addr": "0x0000",
+      "type": "group",
+      "fields": [
+        {
+          "name": "模式",
+          "key": "mode",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1792,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "fm_mode_option",
+          "localKey": "table.working_mode_name"
+        },
+        {
+          "name": "AM步进",
+          "key": "amStep",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1796,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_step_option",
+          "localKey": "table.am_step_name"
+        },
+        {
+          "name": "LSB-USB步进",
+          "key": "lsbUsbStep",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1797,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_step_option",
+          "localKey": "table.lsb_usb_step_name"
+        },
+        {
+          "name": "AM带宽",
+          "key": "amBandwidth",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1798,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lw_bandwidth_option",
+          "localKey": "table.am_bandwidth_name"
+        },
+        {
+          "name": "LSB-USB带宽",
+          "key": "lsbUsbBandwidth",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1799,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lsbUsb_bandwidth_option",
+          "localKey": "table.lsb_usb_bandwidth_name"
+        },
+        {
+          "name": "信道",
+          "key": "channel",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1793,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "num_1_128",
+          "localKey": "table.channel_list_name"
+        },
+        {
+          "name": "AGC",
+          "key": "agc",
+          "type": "int",
+          "addr": "0x12000",
+          "length": 1,
+          "offset": 1794,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "agc_option"
+        },
+        {
+          "name": "信道频率设置",
+          "key": "swFrequencyGroups",
+          "addr": "0x12000",
+          "type": "buffer",
+          "length": 1032,
+          "offset": 1800,
+          "inputType": "custom",
+          "localKey": "table.frequency_radio_hz"
+        }
+      ]
+    },
+    "hide_parameters": {
+      "name": "隐藏参数",
+      "key": "hide_parameters",
+      "addr": "0x0000",
+      "type": "group",
+      "hiddenBy": "isEngineeringMode",
+      "fields": [
+        {
+          "name": "摇毙",
+          "key": "shake",
+          "type": "int",
+          "addr": "0x19000",
+          "length": 1,
+          "offset": 2,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.kill_name"
+        },
+        {
+          "name": "加密通话",
+          "key": "encryptCallFlag",
+          "type": "int",
+          "addr": "0x19000",
+          "length": 1,
+          "offset": 3,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.encrypted_call_name"
+        },
+        {
+          "name": "锁频标志",
+          "key": "lockFrequencyFlag",
+          "type": "int",
+          "addr": "0x19000",
+          "length": 1,
+          "offset": 8,
+          "defaultValue": false,
+          "inputType": "toggle",
+          "localKey": "table.lock_frequency_flag_name"
+        },
+        {
+          "name": "空口写频发送次数",
+          "key": "emptyFrequencySendCount",
+          "type": "int",
+          "addr": "0x19000",
+          "length": 1,
+          "offset": 1,
+          "defaultValue": 1,
+          "inputType": "picker",
+          "optionKey": "num_1_4",
+          "localKey": "table.otw_send_count_name"
+        },
+        {
+          "name": "锁频方案",
+          "key": "lockFrequencyScheme",
+          "type": "int",
+          "addr": "0x19000",
+          "length": 1,
+          "offset": 9,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "lock_frequency_scheme_option",
+          "localKey": "table.lock_frequency_scheme_name"
+        },
+        {
+          "name": "信道重配置",
+          "key": "channelReconfiguration",
+          "type": "int",
+          "addr": "0x19000",
+          "length": 1,
+          "offset": 10,
+          "defaultValue": 0,
+          "inputType": "picker",
+          "optionKey": "channel_reconfiguration_option",
+          "localKey": "table.channel_reconfiguration_name"
+        }
+      ],
+      "localKey": "table.hide_parameters_name"
+    }
+  }
+}
