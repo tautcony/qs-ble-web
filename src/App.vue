@@ -14,12 +14,13 @@ import {
 import ChannelsView from './views/ChannelsView.vue';
 import ConnectView from './views/ConnectView.vue';
 import ConsoleView from './views/ConsoleView.vue';
+import BackupView from './views/BackupView.vue';
 import ListsView from './views/ListsView.vue';
 import SettingsView from './views/SettingsView.vue';
 import LogPanel from './components/LogPanel.vue';
 import { useRadio } from './stores/radio';
 
-export type AppTab = 'connect' | 'channels' | 'settings' | 'lists' | 'console';
+export type AppTab = 'connect' | 'channels' | 'settings' | 'lists' | 'backup' | 'console';
 
 const { state, isReady, disconnect } = useRadio();
 const tab = ref<AppTab>('connect');
@@ -80,6 +81,7 @@ const navItems: { id: AppTab; label: string }[] = [
   { id: 'channels', label: '信道管理' },
   { id: 'settings', label: '参数设置' },
   { id: 'lists', label: '列表数据' },
+  { id: 'backup', label: '备份导出' },
   { id: 'console', label: '调试台' },
 ];
 </script>
@@ -165,6 +167,7 @@ const navItems: { id: AppTab; label: string }[] = [
                 <ChannelsView v-show="tab === 'channels'" />
                 <SettingsView v-show="tab === 'settings'" />
                 <ListsView v-show="tab === 'lists'" />
+                <BackupView v-show="tab === 'backup'" />
                 <ConsoleView v-show="tab === 'console'" />
               </div>
             </main>

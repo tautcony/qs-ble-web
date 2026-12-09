@@ -20,7 +20,8 @@ export class MockTransport implements RadioTransport {
   private connected = false;
   private infoValue: TransportInfo | null = null;
   private randomCode = 0;
-  readonly memory = new Uint8Array(0x50000);
+  /** 2 MB 内存镜像，初始为 0xFF（擦除态） */
+  readonly memory = new Uint8Array(0x200000).fill(0xff);
 
   private protocol: ProtocolId;
   private opts: { latencyMs?: number; rxFragmentSize?: number; writable?: boolean };
@@ -71,8 +72,10 @@ export class MockTransport implements RadioTransport {
       this.memory[base + 23] = 4;
       this.memory.set(encodeGb2312Fixed(s.name, 16), base + 24);
     });
-    // 信道占用标志
-    for (let i = 0; i < samples.length; i++) this.memory[0x11000 + i] = 1;
+    // 信道属性表：按接收频率落频段号，其余保持 0xFF（空槽）
+    for (let i = 0; i < samples.length; i++) {
+      this.memory[0x11000 + i] = samples[i].mhz < 174 ? 2 : 5;
+    }
     // 一个像样的设置区
     this.memory[0x13000 + 2] = 3; // 发射限时
     this.memory[0x13000 + 41] = 20; // 界面复位

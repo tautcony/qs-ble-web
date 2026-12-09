@@ -5,7 +5,7 @@ import { GATT_PROFILES, shortUuid } from '../devices/profiles';
 import { encodeFrame } from '../protocol/frame';
 import { buildConnectPayload, type HandshakeResult } from '../protocol/messages';
 import { OPCODES, type ProtocolId } from '../protocol/opcodes';
-import { DEFAULT_SESSION_OPTIONS, RadioSession, type LogDir, type SessionOptions } from '../protocol/session';
+import { DEFAULT_SESSION_OPTIONS, RadioSession, type CancelSignal, type LogDir, type SessionOptions } from '../protocol/session';
 import { MockTransport } from '../transport/mock';
 import { TransportError, type RadioTransport, type TransportInfo } from '../transport/types';
 import { WebBluetoothTransport } from '../transport/webBluetooth';
@@ -26,7 +26,12 @@ export interface ProgressState {
   label: string;
   done: number;
   total: number;
+  /** 传输速率，读取备份时用于显示 KB/s 与剩余时间 */
+  bytesPerSec?: number;
 }
+
+/** 写完到重启之间的等待时长 */
+const REBOOT_DELAY_MS = 200;
 
 let logSeq = 0;
 const MAX_LOGS = 800;
@@ -37,7 +42,8 @@ const settings = reactive({
   retryDelayMs: DEFAULT_SESSION_OPTIONS.retryDelayMs,
   namePrefix: '',
   acceptAll: false,
-  rebootAfterWrite: false,
+  /** 写入后自动重启 */
+  rebootAfterWrite: true,
 });
 
 /** 控制台「握手载荷（高级）」设置的自定义载荷；为 null 时自动生成载荷。 */
@@ -59,6 +65,10 @@ const state = reactive({
 
 const transportRef = shallowRef<RadioTransport | null>(null);
 const sessionRef = shallowRef<RadioSession | null>(null);
+/** 当前整段读取的可取消令牌（备份页的「取消」按钮用） */
+const cancelToken = shallowRef<CancelSignal | null>(null);
+/** 主动断开连接期间忽略链路断开事件 */
+let closing = false;
 
 function pushLog(dir: LogDir, message: string, detail?: { type?: number; hex?: string; size?: number }): void {
   state.logs.push({
@@ -110,6 +120,15 @@ async function connect(kind: 'ble' | 'mock'): Promise<void> {
     const transport = buildTransport(kind);
     const info = await transport.connect();
     transportRef.value = transport;
+    // 链路断开时同步降级会话状态
+    transport.onDisconnect(() => {
+      if (transportRef.value !== transport) return;
+      if (state.status === 'idle' || closing) return;
+      state.status = 'error';
+      state.lastError = 'BLE 链路已断开';
+      state.progress = null;
+      pushLog('error', 'BLE 链路已断开，需重新连接');
+    });
     state.kind = kind;
     state.info = info;
     state.mockMemorySize = kind === 'mock' ? (transport as MockTransport).memory.length : 0;
@@ -257,12 +276,15 @@ async function diagnose(): Promise<void> {
 }
 
 async function disconnect(silent = false): Promise<void> {
+  closing = true;
   try {
     sessionRef.value?.dispose();
     if (transportRef.value) await transportRef.value.disconnect();
   } catch (err) {
     if (!silent) pushLog('error', `断开时出错：${(err as Error).message}`);
   } finally {
+    closing = false;
+    cancelToken.value = null;
     sessionRef.value = null;
     transportRef.value = null;
     state.status = 'idle';
@@ -270,6 +292,7 @@ async function disconnect(silent = false): Promise<void> {
     state.info = null;
     state.handshake = null;
     state.progress = null;
+    state.lastError = '';
     state.busy = false;
   }
 }
@@ -278,9 +301,16 @@ async function withBusy<T>(label: string, fn: () => Promise<T>): Promise<T> {
   state.busy = true;
   state.busyLabel = label;
   try {
-    return await fn();
+    const result = await fn();
+    state.lastError = '';
+    if (state.status === 'error' && sessionRef.value) state.status = 'ready';
+    return result;
   } catch (err) {
     state.lastError = (err as Error).message;
+    // 链路类错误同步把会话状态置为异常
+    if (err instanceof TransportError) {
+      state.status = 'error';
+    }
     pushLog('error', `${label} 失败：${(err as Error).message}`);
     throw err;
   } finally {
@@ -329,11 +359,61 @@ async function writeRange(addr: number, data: Uint8Array, label = '写入'): Pro
       state.progress = { label, done, total };
     });
     pushLog('info', `${label} 完成：0x${addr.toString(16).toUpperCase()} 起 ${data.length} B`);
-    if (settings.rebootAfterWrite) {
-      await currentSession().reboot();
-      pushLog('info', '已发送重启指令，电台将重新启动');
-    }
   });
+}
+
+/** 一批写入结束后的收尾：等待 200 ms 后发送重启。整批调用一次。 */
+async function finishWrite(): Promise<void> {
+  if (!settings.rebootAfterWrite) return;
+  await new Promise((r) => setTimeout(r, REBOOT_DELAY_MS));
+  try {
+    await currentSession().reboot();
+    pushLog('info', `写入完成，已发送重启指令（等待 ${REBOOT_DELAY_MS} ms 落盘）`);
+  } catch (err) {
+    pushLog('error', `重启指令发送失败：${(err as Error).message}`);
+  }
+}
+
+/** 读取一段 Flash（可取消），进度包含已完成字节与速率。 */
+async function readFlash(start: number, length: number, label = '读取 Flash'): Promise<Uint8Array> {
+  const token: CancelSignal = { aborted: false };
+  cancelToken.value = token;
+  const started = performance.now();
+  try {
+    return await withBusy(label, async () => {
+      state.progress = { label, done: 0, total: length };
+      const data = await currentSession().readRange(
+        start,
+        length,
+        (done, total) => {
+          const elapsed = Math.max(0.1, (performance.now() - started) / 1000);
+          state.progress = {
+            label,
+            done,
+            total,
+            bytesPerSec: done / elapsed,
+          };
+        },
+        token,
+      );
+      const elapsed = Math.max(0.1, (performance.now() - started) / 1000);
+      pushLog(
+        'info',
+        `${label} 完成：0x${start.toString(16).toUpperCase()} 起 ${length} B，${(length / elapsed / 1024).toFixed(1)} KiB/s`,
+      );
+      return data;
+    });
+  } finally {
+    cancelToken.value = null;
+  }
+}
+
+/** 请求取消正在进行的整段读取（当前块读完后停下）。 */
+function cancelTransfer(): void {
+  const token = cancelToken.value;
+  if (!token) return;
+  token.aborted = true;
+  pushLog('info', '已请求取消读取，等待当前数据块返回…');
 }
 
 async function reboot(): Promise<void> {
@@ -376,7 +456,10 @@ export function useRadio() {
     diagnose,
     readRange,
     readRanges,
+    readFlash,
+    cancelTransfer,
     writeRange,
+    finishWrite,
     reboot,
     sendLocation,
     sendRawFrame,

@@ -12,6 +12,8 @@ export interface OpcodeSet {
   writeResp: number;
   aprsReq?: number;
   aprsResp?: number;
+  /** 设备主动上报（APRS 收包） */
+  aprsReport?: number;
   reboot: number;
 }
 
@@ -27,6 +29,7 @@ export const OPCODES: Record<ProtocolId, OpcodeSet> = {
     writeResp: 710, // 0x2C6
     aprsReq: 733, // 0x2DD
     aprsResp: 734, // 0x2DE
+    aprsReport: 737, // 0x2E1 —— 设备主动推送的 APRS 报文
     reboot: 1501, // 0x5DD
   },
   K82: {
@@ -42,6 +45,16 @@ export const OPCODES: Record<ProtocolId, OpcodeSet> = {
   },
 };
 
+/** 工厂测试消息号：0x02D7 / 0x02DF，发送会被拦截。 */
+export const FORBIDDEN_OPCODES: Record<number, string> = {
+  727: '工厂测试指令 0x02D7（会锁测试模式）',
+  735: '工厂测试指令 0x02DF（会锁测试模式）',
+};
+
+export function forbiddenOpcodeReason(type: number): string | null {
+  return FORBIDDEN_OPCODES[type] ?? null;
+}
+
 /** 由消息号反查语义，用于日志着色与帧说明。 */
 export function describeType(type: number): string {
   for (const set of Object.values(OPCODES)) {
@@ -53,6 +66,7 @@ export function describeType(type: number): string {
     if (type === set.writeResp) return `${set.id} 参数写应答`;
     if (set.aprsReq !== undefined && type === set.aprsReq) return `${set.id} APRS 提交`;
     if (set.aprsResp !== undefined && type === set.aprsResp) return `${set.id} APRS 应答`;
+    if (set.aprsReport !== undefined && type === set.aprsReport) return `${set.id} APRS 主动上报`;
     if (type === set.reboot) return `${set.id} 重启`;
   }
   return `未知消息号 ${type}`;

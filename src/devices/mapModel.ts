@@ -29,8 +29,11 @@ export interface MapField {
 
 export interface MapFlag {
   addr: number;
+  /** 标志区总长度（= 记录条数，每条 1 字节） */
   length: number;
   offset: number;
+  /** JSON 里 ignoreFlagWrite: true 时只读标志、不回写 */
+  ignoreWrite: boolean;
 }
 
 export interface MapTable {
@@ -165,6 +168,7 @@ function buildMap(raw: any, model: string): DeviceMap {
         addr: toInt(value.flag.addr, 0),
         length: toInt(value.flag.length, 0),
         offset: toInt(value.flag.offset, 0),
+        ignoreWrite: Boolean(value.flag.ignoreFlagWrite),
       };
     }
     tables.set(key, table);
@@ -243,6 +247,12 @@ export interface TableSpan {
 /** 列表表的单条记录长度（如信道 64 B）。 */
 export function recordLength(table: MapTable): number {
   return table.byteSize || tableSpanByteSizeFallback(table);
+}
+
+/** 记录对应的标志字节地址：flag.addr + flag.offset + index，每条 1 字节。 */
+export function flagByteAddress(map: DeviceMap, table: MapTable, index = 0): number | null {
+  if (!table.flag) return null;
+  return table.flag.addr + table.flag.offset + index + map.addOffset;
 }
 
 function tableSpanByteSizeFallback(table: MapTable): number {

@@ -26,7 +26,7 @@ import { decodeRecord, patchRecord } from '../devices/records';
 import { toHex } from '../protocol/bytes';
 import { useRadio } from '../stores/radio';
 
-const { state, map, isReady, readRange, writeRange, reboot, settings } = useRadio();
+const { state, map, isReady, readRange, writeRange, finishWrite } = useRadio();
 const message = useMessage();
 const navigateTo = inject<(tab: AppTab) => void>('navigateTo');
 
@@ -227,7 +227,7 @@ async function saveEdits() {
     }
     hit.original = JSON.parse(JSON.stringify(hit.values));
     message.success(`已写入 ${indices.length} 条记录`);
-    if (settings.rebootAfterWrite) await reboot();
+    await finishWrite();
   } catch (err) {
     message.error((err as Error).message);
   }

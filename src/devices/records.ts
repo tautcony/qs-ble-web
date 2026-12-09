@@ -73,6 +73,25 @@ export function patchRecord(
   return out;
 }
 
+/** 记录是否整条为 0xFF（擦除态）。 */
+export function isErasedRecord(record: Uint8Array): boolean {
+  for (const b of record) if (b !== 0xff) return false;
+  return true;
+}
+
+/** 按 map 中字段的 defaultValue 生成一条记录，供空槽新增条目使用。 */
+export function defaultRecord(map: DeviceMap, table: MapTable): Uint8Array {
+  const out = new Uint8Array(table.byteSize || 64);
+  for (const field of editableFields(table)) {
+    if (field.defaultValue === undefined) continue;
+    const off = fieldOffset(map, table, field);
+    const len = field.length ?? 0;
+    if (off < 0 || len <= 0 || off + len > out.length) continue;
+    out.set(codecOf(field).encode(field.defaultValue, len).subarray(0, len), off);
+  }
+  return out;
+}
+
 /** 一段连续地址及其从设备读回的字节。 */
 export interface FieldCluster extends TableSpan {
   data: Uint8Array;
@@ -151,6 +170,10 @@ export interface ChannelSummary {
   power: number | null;
   scanList: number | null;
   demod: number | null;
+  /** 0x011000 属性字节：0..6 对应 F1..F7 频段，0xFF = 空槽 */
+  attr: number | null;
+  /** 空槽判定：属性字节 0xFF，或接收频率为空/0 */
+  empty: boolean;
   raw: Uint8Array;
 }
 
@@ -186,6 +209,23 @@ export function summarizeChannel(index: number, values: RecordValues, raw: Uint8
     power: num('power'),
     scanList: num('scanList'),
     demod: num('demode'),
+    attr: null,
+    empty: rx === null || rx <= 0,
     raw,
   };
+}
+
+/**
+ * 信道属性字节（0x011000）：按接收频率返回频段号 0..6，空信道返回 0xFF。
+ * 频段边界：<76 / <136 / <174 / <350 / <400 / <470 / 其余。
+ */
+export function channelAttrByte(rxMhz: number | null | undefined): number {
+  if (rxMhz === null || rxMhz === undefined || !(rxMhz > 0)) return 0xff;
+  if (rxMhz < 76) return 0;
+  if (rxMhz < 136) return 1;
+  if (rxMhz < 174) return 2;
+  if (rxMhz < 350) return 3;
+  if (rxMhz < 400) return 4;
+  if (rxMhz < 470) return 5;
+  return 6;
 }

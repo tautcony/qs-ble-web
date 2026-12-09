@@ -18,18 +18,21 @@ import {
   NSpace,
   NTag,
   NTooltip,
+  useDialog,
   useMessage,
 } from 'naive-ui';
 import type { AppTab } from '../App.vue';
 import HexDump from '../components/HexDump.vue';
+import { describeRegion, protectedRegionFor, runtimeStateRegionFor } from '../devices/memoryMap';
 import { fromHex, toHex } from '../protocol/bytes';
 import { decodeFrame, describeFrame, encodeFrame } from '../protocol/frame';
 import { buildConnectPayload } from '../protocol/messages';
-import { OPCODES } from '../protocol/opcodes';
+import { forbiddenOpcodeReason, OPCODES } from '../protocol/opcodes';
 import { useRadio } from '../stores/radio';
 
 const { state, isReady, sendRawFrame, readRange, writeRange, pushLog, handshake, handshakeOverride } = useRadio();
 const message = useMessage();
+const dialog = useDialog();
 const navigateTo = inject<(tab: AppTab) => void>('navigateTo');
 
 const rawHex = ref('');
@@ -58,6 +61,9 @@ const builderFrame = computed(() => {
     return null;
   }
 });
+
+/** 当前消息号是否属于工厂测试指令（0x02D7 / 0x02DF）。 */
+const builderForbidden = computed(() => forbiddenOpcodeReason(builderType.value));
 
 const builderCheck = computed(() => {
   if (!builderFrame.value) return null;
@@ -134,6 +140,10 @@ async function sendBuilt() {
     message.error('载荷十六进制无效');
     return;
   }
+  if (builderForbidden.value) {
+    message.error(`已拦截：${builderForbidden.value}`);
+    return;
+  }
   rawHex.value = toHex(builderFrame.value, ' ');
   expectType.value = builderType.value + 1;
   await sendRaw();
@@ -152,13 +162,45 @@ async function doRead() {
 }
 
 async function doWrite() {
+  let addr = 0;
+  let data: Uint8Array;
   try {
-    const addr = parseAddr(addrHex.value);
-    const data = fromHex(addrData.value);
-    if (!data.length) {
-      message.warning('请输入要写入的十六进制数据');
-      return;
-    }
+    addr = parseAddr(addrHex.value);
+    data = fromHex(addrData.value);
+  } catch (err) {
+    message.error((err as Error).message);
+    return;
+  }
+  if (!data.length) {
+    message.warning('请输入要写入的十六进制数据');
+    return;
+  }
+  // 只读区：直接拒绝
+  const blocked = protectedRegionFor(addr, data.length);
+  if (blocked) {
+    dialog.error({
+      title: '拒绝写入：只读区',
+      content: `0x${addr.toString(16).toUpperCase()} 起 ${data.length} B 落在${describeRegion(blocked)}，已阻断。`,
+      positiveText: '知道了',
+    });
+    return;
+  }
+  const runtime = runtimeStateRegionFor(addr, data.length);
+  if (runtime) {
+    dialog.warning({
+      title: '写入运行时状态区',
+      content: `${describeRegion(runtime)}，写入会立即改变机器当前显示的信道/频率。`,
+      positiveText: '继续写入',
+      negativeText: '取消',
+      onPositiveClick: () => void performWrite(addr, data),
+    });
+    return;
+  }
+  await performWrite(addr, data);
+}
+
+async function performWrite(addr: number, data: Uint8Array) {
+  try {
     await writeRange(addr, data, '按地址写入');
     message.success(`已写入 ${data.length} B`);
   } catch (err) {
@@ -207,6 +249,9 @@ function logFrame() {
             <n-button size="small" type="primary" :disabled="!isReady" :loading="state.busy" @click="doRead">读取内存</n-button>
             <n-button size="small" type="warning" :disabled="!isReady" :loading="state.busy" @click="doWrite">写入内存</n-button>
           </n-space>
+          <div class="hint-block">
+            只读：<span class="mono">0x020000–0x021000</span> · <span class="mono">0x0A0000–0x0A6000</span> · <span class="mono">0x1FF000+</span>
+          </div>
           <n-divider style="margin: 12px 0" />
           <HexDump :bytes="addrResult" :base-addr="addrBase" :max-rows="24" />
         </n-card>
@@ -267,10 +312,20 @@ function logFrame() {
             <div class="raw-hex mono">{{ toHex(builderFrame, ' ') }}</div>
           </div>
           <n-space class="mt">
-            <n-button size="small" type="primary" :disabled="!builderFrame" @click="sendBuilt">发送并等待应答</n-button>
+            <n-button
+              size="small"
+              type="primary"
+              :disabled="!builderFrame || !!builderForbidden"
+              @click="sendBuilt"
+            >
+              发送并等待应答
+            </n-button>
             <n-button size="small" quaternary :disabled="!builderFrame" @click="rawHex = toHex(builderFrame!, ' ')">
               填入原始发送
             </n-button>
+            <n-tag v-if="builderForbidden" size="small" type="error" :bordered="false">
+              已禁用：{{ builderForbidden }}
+            </n-tag>
           </n-space>
         </n-card>
 
@@ -368,6 +423,13 @@ function logFrame() {
   font-size: 12px;
   color: var(--ink-3);
   margin-left: 8px;
+}
+
+.hint-block {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-3);
 }
 
 .hint-inline {

@@ -15,26 +15,34 @@ import {
   NSpace,
   NSwitch,
   NTag,
-  useDialog,
   useMessage,
   type DataTableColumns,
 } from 'naive-ui';
 import type { AppTab } from '../App.vue';
 import FieldControl from '../components/FieldControl.vue';
-import { enumOptions, editableFields, type MapField, type MapTable } from '../devices/mapModel';
-import { decodeRecord, patchRecord, summarizeChannel, type ChannelSummary } from '../devices/records';
+import { enumOptions, editableFields, flagByteAddress, type MapField, type MapTable } from '../devices/mapModel';
+import {
+  channelAttrByte,
+  decodeRecord,
+  defaultRecord,
+  isErasedRecord,
+  patchRecord,
+  summarizeChannel,
+  type ChannelSummary,
+} from '../devices/records';
 import { decodeGb2312 } from '../protocol/gb2312';
 import { useRadio } from '../stores/radio';
 
-const { state, map, isReady, readRange, writeRange, reboot, settings } = useRadio();
+const { state, map, isReady, readRange, writeRange, reboot, finishWrite, settings } = useRadio();
 const message = useMessage();
-const dialog = useDialog();
 const navigateTo = inject<(tab: AppTab) => void>('navigateTo');
 
 const startIndex = ref(1);
 const endIndex = ref(16);
 const rows = shallowRef<ChannelSummary[]>([]);
 const records = new Map<number, Uint8Array>();
+/** 0x011000 属性字节：index → 频段号 0..6，空槽 0xFF */
+const attrs = new Map<number, number>();
 const dirty = ref<Set<number>>(new Set());
 /** 名称单独成表的机型（K82：channel_name_list @0x0F50） */
 const externalNames = new Map<number, string>();
@@ -68,7 +76,7 @@ function applyPreset(from: number, to: number) {
 const filteredRows = computed(() => {
   const k = keyword.value.trim().toLowerCase();
   return rows.value.filter((r) => {
-    if (hideEmpty.value && (r.rx === null || r.rx === 0)) return false;
+    if (hideEmpty.value && r.empty) return false;
     if (!k) return true;
     const ch = String(r.index + 1).padStart(3, '0');
     const name = (r.name || '').toLowerCase();
@@ -78,7 +86,9 @@ const filteredRows = computed(() => {
   });
 });
 
-const validCount = computed(() => rows.value.filter((r) => r.rx !== null && r.rx > 0).length);
+const validCount = computed(() => rows.value.filter((r) => !r.empty).length);
+/** 属性为 0xFF 但记录区仍有频率的槽位数 */
+const ghostCount = computed(() => rows.value.filter((r) => r.empty && r.rx !== null).length);
 
 const editOpen = ref(false);
 const editIndex = ref(0);
@@ -188,6 +198,13 @@ const columns = computed<DataTableColumns<ChannelSummary>>(() => [
     render: (row) => (row.scanList === null ? '—' : String(row.scanList)),
   },
   {
+    title: '频段',
+    key: 'attr',
+    width: 64,
+    render: (row) =>
+      h('span', { class: row.attr === 0xff ? 'dim mono' : 'mono' }, attrLabel(row.attr)),
+  },
+  {
     title: '',
     key: 'actions',
     width: 68,
@@ -212,7 +229,7 @@ const columns = computed<DataTableColumns<ChannelSummary>>(() => [
 function rowClassName(row: ChannelSummary): string {
   const classes: string[] = [];
   if (dirty.value.has(row.index)) classes.push('row-dirty');
-  if (row.rx === null || row.rx === 0) classes.push('row-empty');
+  if (row.empty) classes.push('row-empty');
   return classes.join(' ');
 }
 
@@ -232,9 +249,21 @@ function rebuildRows() {
     const summary = summarizeChannel(index, values, record);
     const external = externalNames.get(index);
     if (external) summary.name = external;
+    const attr = attrs.get(index);
+    if (attr !== undefined) {
+      summary.attr = attr;
+      // 属性字节 0xFF 的槽位标记为空
+      if (attr === 0xff) summary.empty = true;
+    }
     list.push(summary);
   }
   rows.value = list;
+}
+
+function attrLabel(attr: number | null): string {
+  if (attr === null) return '—';
+  if (attr === 0xff) return '空';
+  return attr <= 6 ? `F${attr + 1}` : `0x${attr.toString(16).toUpperCase()}`;
 }
 
 async function readChannels() {
@@ -256,7 +285,16 @@ async function readChannels() {
     }
     dirty.value = new Set();
     externalNames.clear();
+    attrs.clear();
     rebuildRows();
+
+    // 0x011000 信道属性表：每条 1 字节，0xFF 为空槽
+    const flagAddr = flagByteAddress(map.value, table, from - 1);
+    if (flagAddr !== null) {
+      const flags = await readRange(flagAddr, count, `读取信道属性 ${from}-${to}`);
+      for (let i = 0; i < count; i++) attrs.set(from - 1 + i, flags[i]);
+      rebuildRows();
+    }
 
     // K82 等机型名称单独存放，需要额外读一次名称表
     const nameTable = map.value.tables.get('channel_name_list');
@@ -272,7 +310,7 @@ async function readChannels() {
       }
       rebuildRows();
     }
-    message.success(`已读取 ${count} 条信道（${data.length} B）`);
+    message.success(`已读取 ${count} 条信道（${data.length} B${flagAddr !== null ? ' + 属性表' : ''}）`);
   } catch (err) {
     message.error((err as Error).message);
   }
@@ -282,13 +320,15 @@ function openEdit(index: number) {
   const table = channelTable.value;
   const record = records.get(index);
   if (!table || !record) return;
-  const decoded = decodeRecord(map.value, table, record, index);
+  // 空槽编辑时以字段默认值作为起点
+  const work = isErasedRecord(record) ? defaultRecord(map.value, table) : record;
+  const decoded = decodeRecord(map.value, table, work, index);
   const values: Record<string, unknown> = {};
   for (const [key, value] of decoded) values[key] = value.value;
   editValues.value = values;
   editBaseValues.value = JSON.parse(JSON.stringify(values));
-  editOriginal.value = record.slice();
-  editCurrent.value = record.slice();
+  editOriginal.value = work.slice();
+  editCurrent.value = work.slice();
   editIndex.value = index;
   editOpen.value = true;
 }
@@ -332,27 +372,33 @@ async function writeDirty(only?: number[]) {
     return;
   }
   const base = table.addr;
+  const writeFlag = table.flag && !table.flag.ignoreWrite;
   let ok = 0;
   try {
     for (const index of targets) {
       const record = records.get(index);
       if (!record) continue;
       await writeRange(base + index * recordSize.value, record, `写入信道 ${index + 1}`);
+      // 同步写入 0x011000 属性字节（频段号，空槽 0xFF）
+      if (writeFlag) {
+        const values = decodeRecord(map.value, table, record, index);
+        const rx = values.get('receiveFrequency')?.value;
+        const attr = channelAttrByte(typeof rx === 'number' ? rx : null);
+        const attrAddr = flagByteAddress(map.value, table, index);
+        if (attrAddr !== null) {
+          await writeRange(attrAddr, Uint8Array.of(attr), `写入信道 ${index + 1} 属性`);
+          attrs.set(index, attr);
+        }
+      }
       ok++;
     }
     const nextDirty = new Set(dirty.value);
     targets.forEach((i) => nextDirty.delete(i));
     dirty.value = nextDirty;
-    message.success(`已写入 ${ok} 条信道`);
-    if (settings.rebootAfterWrite) {
-      dialog.warning({
-        title: '需要重启电台',
-        content: '写入已下发，是否立即发送重启指令使参数生效？',
-        positiveText: '重启',
-        negativeText: '稍后',
-        onPositiveClick: () => void reboot(),
-      });
-    }
+    rebuildRows();
+    message.success(`已写入 ${ok} 条信道${writeFlag ? '（含属性字节）' : ''}`);
+    await finishWrite();
+    if (settings.rebootAfterWrite) message.info('已发送重启指令，电台将重新启动');
   } catch (err) {
     message.error(`写入中断（成功 ${ok} 条）：${(err as Error).message}`);
   }
@@ -360,6 +406,7 @@ async function writeDirty(only?: number[]) {
 
 watch(channelTable, () => {
   records.clear();
+  attrs.clear();
   rows.value = [];
   dirty.value = new Set();
 });
@@ -409,7 +456,7 @@ watch(channelTable, () => {
             写入修改 ({{ dirty.size }})
           </n-button>
           <n-button size="small" :disabled="!isReady" @click="reboot">重启电台</n-button>
-          <n-checkbox v-model:checked="settings.rebootAfterWrite" size="small">写后提示重启</n-checkbox>
+          <n-checkbox v-model:checked="settings.rebootAfterWrite" size="small">写入后自动重启</n-checkbox>
         </div>
       </div>
 
@@ -429,6 +476,10 @@ watch(channelTable, () => {
           <span v-if="rows.length" class="sep">·</span>
           <span v-if="rows.length">
             已载入 <strong class="mono">{{ rows.length }}</strong> 条（有效 <strong class="mono">{{ validCount }}</strong> 条）
+          </span>
+          <span v-if="ghostCount" class="sep">·</span>
+          <span v-if="ghostCount" class="ghost-hint">
+            <strong class="mono">{{ ghostCount }}</strong> 条属性为 0xFF（空槽）
           </span>
         </div>
       </div>
@@ -632,6 +683,10 @@ watch(channelTable, () => {
 
 .sep {
   margin: 0 6px;
+}
+
+.ghost-hint {
+  color: var(--warning);
 }
 
 .label {

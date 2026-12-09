@@ -17,11 +17,12 @@ import type { AppTab } from '../App.vue';
 import FieldControl from '../components/FieldControl.vue';
 import HexDump from '../components/HexDump.vue';
 import LocationPushCard from '../components/LocationPushCard.vue';
-import { editableFields, tableClusters, type MapField, type MapTable } from '../devices/mapModel';
+import { editableFields, fieldAddress, tableClusters, type MapField, type MapTable } from '../devices/mapModel';
+import { runtimeStateRegionFor } from '../devices/memoryMap';
 import { decodeClusters, patchClusterField, type FieldCluster } from '../devices/records';
 import { useRadio } from '../stores/radio';
 
-const { state, map, isReady, readRanges, writeRange, reboot, settings } = useRadio();
+const { state, map, isReady, readRanges, writeRange, finishWrite } = useRadio();
 const message = useMessage();
 const navigateTo = inject<(tab: AppTab) => void>('navigateTo');
 
@@ -101,6 +102,22 @@ const fields = computed<MapField[]>(() => {
 const clusters = computed(() => (table.value ? tableClusters(map.value, table.value) : []));
 const totalBytes = computed(() => clusters.value.reduce((n, c) => n + c.length, 0));
 
+/** 字段落在运行时状态区时返回该区名称，参数页按只读处理。 */
+function readOnlyLabel(field: MapField): string | null {
+  const t = table.value;
+  if (!t) return null;
+  const len = field.length ?? 0;
+  if (len <= 0) return null;
+  const region = runtimeStateRegionFor(fieldAddress(map.value, t, field, 0), len);
+  return region ? region.label : null;
+}
+
+const hasReadOnlyFields = computed(() => {
+  const t = table.value;
+  if (!t) return false;
+  return editableFields(t).some((f) => readOnlyLabel(f) !== null);
+});
+
 const dirtyKeys = computed(() => {
   const changed: string[] = [];
   for (const key of Object.keys(values.value)) {
@@ -173,11 +190,22 @@ async function saveTable() {
   }
   const touched = new Set<FieldCluster>();
   const byKey = new Map(editableFields(t).map((f) => [f.key, f]));
+  const skipped: string[] = [];
   for (const key of changed) {
     const field = byKey.get(key);
     if (!field) continue;
+    if (readOnlyLabel(field)) {
+      skipped.push(field.name || field.key);
+      continue;
+    }
     const segment = patchClusterField(map.value, t, segments, field, values.value[key]);
     if (segment) touched.add(segment);
+  }
+  if (!touched.size) {
+    message.warning(
+      skipped.length ? `「${skipped.join('、')}」是运行时状态，参数页不写入` : '没有可写入的字段',
+    );
+    return;
   }
   try {
     for (const segment of touched) {
@@ -189,8 +217,8 @@ async function saveTable() {
       values: { ...values.value },
       original: JSON.parse(JSON.stringify(values.value)),
     });
-    message.success(`已写入 ${changed.length} 个字段（${touched.size} 段）`);
-    if (settings.rebootAfterWrite) await reboot();
+    message.success(`已写入 ${changed.length - skipped.length} 个字段（${touched.size} 段）`);
+    await finishWrite();
   } catch (err) {
     message.error((err as Error).message);
   }
@@ -297,6 +325,10 @@ async function saveTable() {
             </div>
           </n-alert>
 
+          <n-alert v-else-if="hasReadOnlyFields" type="warning" :bordered="false" class="mb readonly-note">
+            本表含 <strong>A/B 屏实时槽位（0x015000）</strong>：属于运行时状态，字段按只读显示，参数页不会写入。
+          </n-alert>
+
           <n-card size="small" class="form-card mb">
             <div v-if="!fields.length" class="empty-filter">没有匹配「{{ keyword }}」的字段</div>
             <div v-else class="field-grid">
@@ -306,7 +338,7 @@ async function saveTable() {
                 :map="map"
                 :field="field"
                 :model-value="values[field.key] ?? defaultValueFor(field)"
-                :disabled="!loaded"
+                :disabled="!loaded || readOnlyLabel(field) !== null"
                 :modified="dirtySet.has(field.key)"
                 :show-meta="showMeta"
                 @update:model-value="(v) => (values = { ...values, [field.key]: v })"

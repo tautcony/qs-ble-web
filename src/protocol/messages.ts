@@ -113,12 +113,11 @@ export interface ReadResponseFields {
 /**
  * 读应答：与 App 一样按协议取固定头部；头部不足或数据被截断就报错，
  * 不做“把整段当数据”的宽容回退——那会把 2 字节头残渣混进参数里。
+ *
+ * 注意：这里的 addr 是**应答里声明的地址**，不会被调用方的请求地址覆盖。
+ * 会话层据此校验「应答是否对应本次请求」，错位/截断一律重试而不是当正常值收下。
  */
-export function parseReadResponse(
-  protocol: ProtocolId,
-  payload: Uint8Array,
-  expectedAddr?: number,
-): ReadResponseFields {
+export function parseReadResponse(protocol: ProtocolId, payload: Uint8Array): ReadResponseFields {
   const header = READ_RESPONSE_HEADER[protocol];
   if (payload.length < header) {
     throw new Error(
@@ -131,7 +130,7 @@ export function parseReadResponse(
   const truncated = len > available;
   const take = Math.min(len, available);
   return {
-    addr: expectedAddr ?? addr,
+    addr,
     len,
     data: payload.subarray(header, header + take),
     truncated,

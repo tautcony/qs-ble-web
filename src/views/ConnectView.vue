@@ -188,10 +188,11 @@ async function copyHex(bytes: Uint8Array) {
                   </n-form-item>
                 </template>
 
-                <n-form-item label="单帧超时">
-                  <n-input-number v-model:value="settings.timeoutMs" :min="20" :max="5000" :step="50" style="width: 140px">
+                <n-form-item label="单帧超时下限">
+                  <n-input-number v-model:value="settings.timeoutMs" :min="500" :max="8000" :step="100" style="width: 140px">
                     <template #suffix>ms</template>
                   </n-input-number>
+                  <span class="hint">读 ≥2.5 s · 写 ≥3 s · 握手 ≥3.5 s</span>
                 </n-form-item>
                 <n-form-item label="重试次数">
                   <n-input-number v-model:value="settings.retries" :min="0" :max="10" style="width: 140px">

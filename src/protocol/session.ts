@@ -1,5 +1,5 @@
 import { toHex } from './bytes';
-import { FrameErrorCode, FrameStream, encodeFrame, type KFrame } from './frame';
+import { decodeFrame, FrameErrorCode, FrameStream, encodeFrame, type KFrame } from './frame';
 import {
   buildConnectPayload,
   buildLocationSyncPayload,
@@ -15,28 +15,44 @@ import {
 } from './messages';
 import {
   describeType as describedType,
+  forbiddenOpcodeReason,
   OPCODES,
   READ_CHUNK_MAX,
-  READ_RESPONSE_HEADER,
   WRITE_CHUNK_MAX,
   type ProtocolId,
 } from './opcodes';
+import { describeRegion, protectedRegionFor } from '../devices/memoryMap';
 import type { RadioTransport } from '../transport/types';
 
 export interface SessionOptions {
-  /** 单帧响应等待。App 的 `request` 默认 timeout = Duration@a51c01 = 1000 ms */
+  /** 单帧超时下限；实际超时按操作类型取 max(下限, 读 2.5 s / 写 3 s / 握手 3.5 s) */
   timeoutMs: number;
-  /** 失败重发次数 */
+  /** 握手/定位/原始帧的重发次数；读写按块重试 3 次 */
   retries: number;
-  /** 重发退避。App 每次写完后固定等 Duration@a51c81 = 150 ms 再取应答 */
+  /** 重发退避 */
   retryDelayMs: number;
 }
 
 export const DEFAULT_SESSION_OPTIONS: SessionOptions = {
-  timeoutMs: 1000,
+  timeoutMs: 2500,
   retries: 2,
   retryDelayMs: 150,
 };
+
+/** 各操作类型的超时下限。 */
+const OP_TIMEOUT_FLOOR = {
+  read: 2500,
+  write: 3000,
+  handshake: 3500,
+} as const;
+
+/** 单块读写尝试次数：应答校验不通过时重发同一帧。 */
+const BLOCK_ATTEMPTS = 3;
+
+/** 可取消令牌。 */
+export interface CancelSignal {
+  aborted: boolean;
+}
 
 export type LogDir = 'tx' | 'rx' | 'info' | 'error';
 export type SessionLog = (
@@ -110,6 +126,11 @@ export class RadioSession {
     this.opts = { ...this.opts, ...opts };
   }
 
+  /** 某类操作的超时：取设置下限与固定下限的较大值。 */
+  private timeoutFor(kind: keyof typeof OP_TIMEOUT_FLOOR): number {
+    return Math.max(OP_TIMEOUT_FLOOR[kind], this.opts.timeoutMs);
+  }
+
   private rejectPending(err: Error): void {
     if (!this.pending) return;
     clearTimeout(this.pending.timer);
@@ -133,6 +154,15 @@ export class RadioSession {
         hex: toHex(frame.raw, ' '),
         size: frame.raw.length,
       });
+      // 设备主动推送的 APRS 收包（0x02E1）：无对应请求，单独记一条上报日志
+      if (this.opcodes.aprsReport === frame.type) {
+        this.log('info', `APRS 主动上报：${frame.payload.length} B`, {
+          type: frame.type,
+          hex: toHex(frame.payload, ' '),
+          size: frame.payload.length,
+        });
+        continue;
+      }
       const pending = this.pending;
       if (pending && frame.type === pending.expectType) {
         clearTimeout(pending.timer);
@@ -210,15 +240,20 @@ export class RadioSession {
       this.opcodes.connectReq,
       payload,
       this.opcodes.connectResp,
-      // App 握手用的超时是 1 s（Duration@a51c01 = 0xF4240 µs），比普通单帧宽得多；
-      // 重发次数直接用调用方给的 opts.retries —— App 的 request 默认 retries=0，
-      // 这里若强改成 >=1，静默设备会白等一轮退避，还会把同一帧重复发给设备。
-      { timeoutMs: Math.max(1000, this.opts.timeoutMs), retries: Math.max(0, this.opts.retries) },
+      // 握手超时 3.5 s；重发次数由调用方控制（首次探测传 retries=0 只发一帧）
+      { timeoutMs: this.timeoutFor('handshake'), retries: Math.max(0, this.opts.retries) },
     );
+    // 版本串位于载荷 0..15，应答不足 8 B 按失败处理
+    if (frame.payload.length < 8) {
+      throw new SessionError(
+        `握手应答只有 ${frame.payload.length} B，不足以解析版本串（预期 ${CONNECT_RESPONSE_LENGTH} B）`,
+        FrameErrorCode.invalidPayloadLength,
+      );
+    }
     if (frame.payload.length !== CONNECT_RESPONSE_LENGTH) {
       this.log(
         'info',
-        `握手应答 ${frame.payload.length} B（预期 ${CONNECT_RESPONSE_LENGTH} B）`,
+        `握手应答 ${frame.payload.length} B（预期 ${CONNECT_RESPONSE_LENGTH} B），按可用字段解析`,
       );
     }
     const parsed = parseConnectResponse(frame.payload);
@@ -238,65 +273,145 @@ export class RadioSession {
     const cookie = this.requireSessionCookie();
     const payload = buildLocationSyncPayload(cookie, lat, lon, altitudeMeters);
     await this.request(this.opcodes.connectReq, payload, this.opcodes.connectResp, {
-      timeoutMs: Math.max(1000, this.opts.timeoutMs),
+      timeoutMs: this.timeoutFor('handshake'),
       retries: Math.max(0, this.opts.retries),
     });
     this.log('info', `已推送定位：${lat.toFixed(5)}, ${lon.toFixed(5)} (${Math.round(altitudeMeters)} m)`);
   }
 
-  /** 读一块（≤128 B）。 */
-  async readBlock(addr: number, len: number): Promise<Uint8Array> {
+  /**
+   * 读一块（≤128 B），校验应答的地址、声明长度与实际字节数；
+   * 任一项不符则重发同一帧，最多 BLOCK_ATTEMPTS 次，仍失败则抛错。
+   */
+  async readBlock(addr: number, len: number, signal?: CancelSignal): Promise<Uint8Array> {
     if (len <= 0 || len > READ_CHUNK_MAX) throw new SessionError(`读长度必须在 1..${READ_CHUNK_MAX}`);
     const payload = buildReadRequest(this.protocol, addr, len, this.requireSessionCookie());
-    const frame = await this.request(this.opcodes.readReq, payload, this.opcodes.readResp);
-    const parsed = parseReadResponse(this.protocol, frame.payload, addr);
-    if (parsed.truncated) {
-      this.log(
-        'info',
-        `读应答声明 ${parsed.len} B，实际只有 ${frame.payload.length - READ_RESPONSE_HEADER[this.protocol]} B`,
-      );
+    let lastError: Error | null = null;
+    for (let attempt = 1; attempt <= BLOCK_ATTEMPTS; attempt++) {
+      if (signal?.aborted) throw new SessionError('读取已取消', 'aborted');
+      if (attempt > 1) await sleep(this.opts.retryDelayMs);
+      try {
+        const frame = await this.request(this.opcodes.readReq, payload, this.opcodes.readResp, {
+          retries: 0,
+          timeoutMs: this.timeoutFor('read'),
+        });
+        return this.validatedReadData(frame.payload, addr, len);
+      } catch (err) {
+        lastError = err as Error;
+        if ((err as SessionError).code === 'aborted') throw err;
+        if (attempt < BLOCK_ATTEMPTS) {
+          this.log(
+            'info',
+            `读 0x${addr.toString(16).toUpperCase()} 第 ${attempt} 次失败：${(err as Error).message}，重试`,
+          );
+        }
+      }
     }
-    if (parsed.data.length < len) {
-      this.log('info', `读回数据短于请求：请求 ${len} B，实际 ${parsed.data.length} B`);
-    }
-    return parsed.data;
+    throw lastError ?? new SessionError(`读 0x${addr.toString(16)} 失败`, FrameErrorCode.timeout);
   }
 
-  /** 写一块（≤128 B）。 */
-  async writeBlock(addr: number, data: Uint8Array, flag?: number): Promise<void> {
-    if (data.length <= 0 || data.length > WRITE_CHUNK_MAX) {
-      throw new SessionError(`写长度必须在 1..${WRITE_CHUNK_MAX}`);
-    }
-    const payload = buildWriteRequest(this.protocol, addr, data, flag, this.requireSessionCookie());
-    const frame = await this.request(this.opcodes.writeReq, payload, this.opcodes.writeResp);
-    const parsed = parseWriteResponse(this.protocol, frame.payload);
+  private validatedReadData(payload: Uint8Array, addr: number, len: number): Uint8Array {
+    const parsed = parseReadResponse(this.protocol, payload);
     if (parsed.addr !== addr) {
-      // App 对地址不符直接抛异常（K8: "K8 write response address mismatch"）
       throw new SessionError(
-        `写应答地址不符：请求 0x${addr.toString(16).toUpperCase()}，应答 0x${parsed.addr
+        `读应答地址不符：请求 0x${addr.toString(16).toUpperCase()}，应答 0x${parsed.addr
           .toString(16)
           .toUpperCase()}`,
         FrameErrorCode.invalidPayloadLength,
       );
     }
+    if (parsed.len !== len) {
+      throw new SessionError(
+        `读应答长度不符：请求 ${len} B，应答声明 ${parsed.len} B`,
+        FrameErrorCode.invalidPayloadLength,
+      );
+    }
+    if (parsed.data.length < len) {
+      throw new SessionError(
+        `读应答数据不足：请求 ${len} B，实际 ${parsed.data.length} B`,
+        FrameErrorCode.invalidPayloadLength,
+      );
+    }
+    return parsed.data.slice(0, len);
   }
 
-  /** 连续读，自动按 128 B 切片。 */
-  async readRange(addr: number, length: number, onProgress?: (done: number, total: number) => void): Promise<Uint8Array> {
+  /**
+   * 写一块（≤128 B）。发送前检查只读区，应答地址不符时重发同一帧。
+   */
+  async writeBlock(addr: number, data: Uint8Array, flag?: number): Promise<void> {
+    if (data.length <= 0 || data.length > WRITE_CHUNK_MAX) {
+      throw new SessionError(`写长度必须在 1..${WRITE_CHUNK_MAX}`);
+    }
+    const blocked = protectedRegionFor(addr, data.length);
+    if (blocked) {
+      throw new SessionError(
+        `拒绝写入 0x${addr.toString(16).toUpperCase()}（${data.length} B）：落在${describeRegion(blocked)}内`,
+        'state',
+      );
+    }
+    const payload = buildWriteRequest(this.protocol, addr, data, flag, this.requireSessionCookie());
+    let lastError: Error | null = null;
+    for (let attempt = 1; attempt <= BLOCK_ATTEMPTS; attempt++) {
+      if (attempt > 1) await sleep(this.opts.retryDelayMs);
+      try {
+        const frame = await this.request(this.opcodes.writeReq, payload, this.opcodes.writeResp, {
+          retries: 0,
+          timeoutMs: this.timeoutFor('write'),
+        });
+        const parsed = parseWriteResponse(this.protocol, frame.payload);
+        if (parsed.addr !== addr) {
+          // App 对地址不符直接抛异常（K8: "K8 write response address mismatch"）
+          throw new SessionError(
+            `写应答地址不符：请求 0x${addr.toString(16).toUpperCase()}，应答 0x${parsed.addr
+              .toString(16)
+              .toUpperCase()}`,
+            FrameErrorCode.invalidPayloadLength,
+          );
+        }
+        return;
+      } catch (err) {
+        lastError = err as Error;
+        if ((err as SessionError).code === 'aborted') throw err;
+        if (attempt < BLOCK_ATTEMPTS) {
+          this.log(
+            'info',
+            `写 0x${addr.toString(16).toUpperCase()} 第 ${attempt} 次失败：${(err as Error).message}，重发`,
+          );
+        }
+      }
+    }
+    throw lastError ?? new SessionError(`写 0x${addr.toString(16)} 失败`, FrameErrorCode.timeout);
+  }
+
+  /** 连续读，按 128 B 切片；任一块校验失败即整体抛错。 */
+  async readRange(
+    addr: number,
+    length: number,
+    onProgress?: (done: number, total: number) => void,
+    signal?: CancelSignal,
+  ): Promise<Uint8Array> {
     const out = new Uint8Array(length);
     let done = 0;
     while (done < length) {
+      if (signal?.aborted) throw new SessionError('读取已取消', 'aborted');
       const chunk = Math.min(READ_CHUNK_MAX, length - done);
-      const data = await this.readBlock(addr + done, chunk);
-      out.set(data.subarray(0, Math.min(data.length, length - done)), done);
+      const data = await this.readBlock(addr + done, chunk, signal);
+      out.set(data, done);
       done += chunk;
-      onProgress?.(Math.min(done, length), length);
+      onProgress?.(done, length);
     }
     return out;
   }
 
-  /** 连续写，自动按 128 B 切片。 */
+  /** 连续写，按 128 B 切片；整段先做只读区判定，再逐块下发。 */
   async writeRange(addr: number, data: Uint8Array, onProgress?: (done: number, total: number) => void): Promise<void> {
+    const blocked = protectedRegionFor(addr, data.length);
+    if (blocked) {
+      throw new SessionError(
+        `拒绝写入 0x${addr.toString(16).toUpperCase()} 起 ${data.length} B：落在${describeRegion(blocked)}内`,
+        'state',
+      );
+    }
     let done = 0;
     while (done < data.length) {
       const chunk = Math.min(WRITE_CHUNK_MAX, data.length - done);
@@ -314,8 +429,13 @@ export class RadioSession {
     await sleep(100);
   }
 
-  /** 透传任意帧（原始控制台用）。 */
+  /** 透传任意帧（原始控制台用）；工厂测试消息号返回错误。 */
   async sendRaw(bytes: Uint8Array, expectType?: number, timeoutMs?: number): Promise<KFrame | null> {
+    const decoded = decodeFrame(bytes);
+    if (decoded.ok) {
+      const reason = forbiddenOpcodeReason(decoded.frame.type);
+      if (reason) throw new SessionError(`已拦截：${reason}`, 'state');
+    }
     if (expectType === undefined) {
       await this.transport.write(bytes);
       return null;
